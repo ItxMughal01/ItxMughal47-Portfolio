@@ -2641,7 +2641,144 @@
           cursor: auto !important;
         }
       }
-    </style>
+    
+      /* ============================================================
+         PERFORMANCE (lag fix): same look, far cheaper on the GPU
+         ============================================================ */
+      .ambient .orb-1 { filter: none; opacity: 0.8; }
+      .ambient .orb-2 { filter: none; opacity: 0.75; }
+      .ambient .beam {
+        filter: none;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+      }
+      .ambient::after { mix-blend-mode: normal; background-size: 200px 200px; opacity: 0.03; }
+      .stack-card { will-change: transform, opacity; }
+      .contact-card { will-change: transform; }
+      .rv.in { will-change: auto; }
+      .hero-title .line.in > span { filter: none; }
+      .stack-card, .contact-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: color-mix(in srgb, var(--bg) 80%, var(--glass));
+      }
+      .stat, .side-nav, .scroll-top, .header, .btn, .ci-item, .field input, .field textarea, .ln-socials a {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .side-nav { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+      .header, .scroll-top { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+      .stat, .ci-item { background: color-mix(in srgb, var(--bg) 70%, var(--glass)); }
+      .field input, .field textarea { background: color-mix(in srgb, var(--bg) 75%, var(--glass)); }
+      /* no permanent 3D layers: depth effect only while hovering a card */
+      .stack-card > * { transform: none; transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); }
+      .stack-card.in:hover > * { transform: translateZ(30px); }
+
+      /* ============================================================
+         NAV: 7 items fit on short screens
+         ============================================================ */
+      .fullscreen-menu.open .menu-links a:nth-child(7) { transition-delay: 0.45s; }
+      @media (max-height: 760px) {
+        .ln-brand { padding-bottom: 1rem; margin-bottom: 1rem; }
+        .ln-links a { padding: 0.55rem 0.9rem; }
+        .ln-foot { gap: 0.6rem; padding-top: 1rem; margin-top: 1rem; }
+      }
+
+      /* ============================================================
+         PROJECTS
+         ============================================================ */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        perspective: 1200px;
+      }
+      .project-card { min-height: 0; padding: 1.4rem 1.4rem 1.8rem; }
+      .project-card .stack-tag { background: color-mix(in srgb, var(--bg) 70%, transparent); top: 1.4rem; right: 1.4rem; }
+      .proj-thumb {
+        position: relative;
+        height: 170px;
+        border-radius: 14px;
+        margin-bottom: 1.4rem;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(120% 120% at 20% 0%, var(--gold-glow), transparent 60%),
+          linear-gradient(135deg, var(--surface-2), var(--surface));
+      }
+      .proj-thumb::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      .proj-thumb span {
+        position: relative;
+        font-family: "Instrument Serif", serif;
+        font-style: italic;
+        font-size: 4.2rem;
+        line-height: 1;
+        color: var(--gold);
+        transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .proj-thumb span { opacity: 0; }
+      .proj-thumb.noimg span { opacity: 1; }
+      .proj-thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.02);
+        transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .project-card:hover .proj-thumb img { transform: scale(1.08); }
+      .project-card:hover .proj-thumb::after { opacity: 0.55; }
+      .proj-thumb::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        transition: opacity 0.5s;
+        background:
+          linear-gradient(rgba(10, 10, 12, 0.34), rgba(10, 10, 12, 0.34)),
+          linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--bg) 65%, transparent)),
+          linear-gradient(135deg, var(--gold-soft), transparent 60%);
+      }
+      .project-card:hover .proj-thumb span { transform: scale(1.12) rotate(-4deg); }
+      .proj-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.1rem 0 1.3rem; }
+      .proj-tech span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.08em;
+        color: var(--text-2);
+        padding: 0.28rem 0.6rem;
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        background: var(--surface);
+      }
+      .proj-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .proj-links a {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.55rem 1.05rem;
+        border-radius: 100px;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--text);
+        border: 1px solid var(--border-hi);
+        transition: background 0.3s, color 0.3s, border-color 0.3s;
+      }
+      .proj-links a:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+      .proj-links a.primary { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+      .proj-links a.primary:hover { background: transparent; color: var(--gold); }
+      .proj-more { display: flex; justify-content: center; margin-top: 3.5rem; }
+        </style>
   </head>
 
   <body>
@@ -2710,14 +2847,19 @@
           <span class="n">04</span>
           <span class="lbl">Services</span>
         </a>
-        <a href="#toolkit" data-go data-nav data-label="Toolkit">
+        <a href="#projects" data-go data-nav data-label="Projects">
           <span class="ln-dot"></span>
           <span class="n">05</span>
+          <span class="lbl">Projects</span>
+        </a>
+        <a href="#toolkit" data-go data-nav data-label="Toolkit">
+          <span class="ln-dot"></span>
+          <span class="n">06</span>
           <span class="lbl">Toolkit</span>
         </a>
         <a href="#contact" data-go data-nav data-label="Contact">
           <span class="ln-dot"></span>
-          <span class="n">06</span>
+          <span class="n">07</span>
           <span class="lbl">Contact</span>
         </a>
       </nav>
@@ -2818,12 +2960,15 @@
         <span class="label">Services</span><span class="num">04</span
         ><span class="marker"></span>
       </a>
+      <a href="#projects" class="side-item" data-go>
+        <span class="label">Projects</span><span class="num">05</span><span class="marker"></span>
+      </a>
       <a href="#toolkit" class="side-item" data-go>
-        <span class="label">Toolkit</span><span class="num">05</span
+        <span class="label">Toolkit</span><span class="num">06</span
         ><span class="marker"></span>
       </a>
       <a href="#contact" class="side-item" data-go>
-        <span class="label">Contact</span><span class="num">06</span
+        <span class="label">Contact</span><span class="num">07</span
         ><span class="marker"></span>
       </a>
     </nav>
@@ -2903,8 +3048,9 @@
         <a href="#about" data-go data-num="02">About</a>
         <a href="#stack" data-go data-num="03">Stack</a>
         <a href="#services" data-go data-num="04">Services</a>
-        <a href="#toolkit" data-go data-num="05">Toolkit</a>
-        <a href="#contact" data-go data-num="06">Contact</a>
+        <a href="#projects" data-go data-num="05">Projects</a>
+        <a href="#toolkit" data-go data-num="06">Toolkit</a>
+        <a href="#contact" data-go data-num="07">Contact</a>
       </nav>
     </div>
 
@@ -3160,10 +3306,83 @@
       </div>
     </section>
 
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head rv">
+          <div class="sec-num">04 / Projects</div>
+          <h2 class="sec-title">Selected <em>work.</em></h2>
+        </div>
+        <div class="projects-grid">
+        <article class="stack-card project-card">
+          <span class="glow"></span>
+          <span class="stack-tag">E-commerce</span>
+          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=70&auto=format&fit=crop" alt="Shopsy preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>S</span></div>
+          <h3>Shopsy</h3>
+          <p>Online store with cart, Stripe checkout, order tracking and an admin panel for inventory.</p>
+          <div class="proj-tech"><span>React</span><span>Redux</span><span>Node.js</span><span>MongoDB</span><span>Stripe</span></div>
+          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/shopsy" target="_blank" rel="noopener">Source code</a></div>
+        </article>
+        <article class="stack-card project-card">
+          <span class="glow"></span>
+          <span class="stack-tag">Real-time</span>
+          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=70&auto=format&fit=crop" alt="ChatWave preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>C</span></div>
+          <h3>ChatWave</h3>
+          <p>Live messaging with private rooms, typing indicators and online presence.</p>
+          <div class="proj-tech"><span>React</span><span>Socket.io</span><span>Express</span><span>MongoDB</span></div>
+          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/chatwave" target="_blank" rel="noopener">Source code</a></div>
+        </article>
+        <article class="stack-card project-card">
+          <span class="glow"></span>
+          <span class="stack-tag">SaaS</span>
+          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=70&auto=format&fit=crop" alt="TaskFlow preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>T</span></div>
+          <h3>TaskFlow</h3>
+          <p>Kanban project manager with drag and drop boards, teams and role-based access.</p>
+          <div class="proj-tech"><span>React</span><span>JWT</span><span>MongoDB</span><span>Tailwind</span></div>
+          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/taskflow" target="_blank" rel="noopener">Source code</a></div>
+        </article>
+        <article class="stack-card project-card">
+          <span class="glow"></span>
+          <span class="stack-tag">CMS</span>
+          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=70&auto=format&fit=crop" alt="DevBlog preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>D</span></div>
+          <h3>DevBlog</h3>
+          <p>Markdown blogging platform with an admin dashboard, image uploads and SEO-ready pages.</p>
+          <div class="proj-tech"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Cloudinary</span></div>
+          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/devblog" target="_blank" rel="noopener">Source code</a></div>
+        </article>
+        <article class="stack-card project-card">
+          <span class="glow"></span>
+          <span class="stack-tag">Booking</span>
+          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=70&auto=format&fit=crop" alt="MediBook preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>M</span></div>
+          <h3>MediBook</h3>
+          <p>Clinic appointment booking with doctor schedules, email reminders and patient history.</p>
+          <div class="proj-tech"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Nodemailer</span></div>
+          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/medibook" target="_blank" rel="noopener">Source code</a></div>
+        </article>
+        <article class="stack-card project-card">
+          <span class="glow"></span>
+          <span class="stack-tag">Dashboard</span>
+          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=70&auto=format&fit=crop" alt="PulseBoard preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>P</span></div>
+          <h3>PulseBoard</h3>
+          <p>Live analytics dashboard with charts, filters and CSV export for sales data.</p>
+          <div class="proj-tech"><span>React</span><span>Express</span><span>MongoDB</span><span>Chart.js</span></div>
+          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/pulseboard" target="_blank" rel="noopener">Source code</a></div>
+        </article>
+        </div>
+        <div class="proj-more rv">
+          <a href="https://github.com/your-username" target="_blank" rel="noopener" class="btn magnet">
+            <span>See more on GitHub</span>
+            <span class="arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><path d="M7 17L17 7M17 7H8M17 7v9" /></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section id="toolkit">
       <div class="container">
         <div class="sec-head rv">
-          <div class="sec-num">04 / Toolkit</div>
+          <div class="sec-num">05 / Toolkit</div>
           <h2 class="sec-title">Daily <em>drivers.</em></h2>
         </div>
       </div>
@@ -3175,7 +3394,7 @@
     <section id="contact">
       <div class="container">
         <div class="sec-head rv">
-          <div class="sec-num">05 / Contact</div>
+          <div class="sec-num">06 / Contact</div>
           <h2 class="sec-title">Let's <em>talk.</em></h2>
         </div>
 
@@ -3195,7 +3414,7 @@
             </div>
 
             <div class="contact-info-grid">
-              <a href="mailto:hello@haroon.dev" class="ci-item">
+              <a href="mailto:hk6283860@gmail.com" class="ci-item">
                 <span class="ci-icon">
                   <svg
                     viewBox="0 0 24 24"
@@ -3214,7 +3433,7 @@
                 </span>
                 <span class="ci-text">
                   <span class="ci-label">Email</span>
-                  <span class="ci-value">hello@haroon.dev</span>
+                  <span class="ci-value">hk6283860@gmail.com</span>
                 </span>
               </a>
 
@@ -3308,286 +3527,267 @@
       </div>
     </footer>
 
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    <script>
+      /* BACKGROUND: light 2D "data network" - drifting nodes, data packets, floating code glyphs */
+      (function bg() {
+        const canvas = document.getElementById("gl");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          canvas.style.display = "none";
+          return;
         }
-      }
-    </script>
+        const root = document.documentElement;
+        const isMobile = window.innerWidth < 768;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const dpr = 1; /* soft background: 1x canvas keeps it very light */
+        const LINK = isMobile ? 110 : 150;
+        const L2 = LINK * LINK;
+        const TEXTS = ["{ }", "</>", "=>", "[ ]", "( )", "&&", "npm", "JWT", "API", "$ _", "0x", "::"];
+        let W = window.innerWidth, H = window.innerHeight;
+        let nodes = [], glyphs = [], pulses = [], sprites = [], glow = null;
+        let col = { gold: "212,175,55", hi: "245,230,200", mul: 1 };
+        let quality = 1;
+        let scrolling = false, scrollTimer = 0;
+        const mouse = { x: -9999, y: -9999, on: false };
 
-    <script type="module">
-      import * as THREE from "three";
-      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-
-      const canvas = document.getElementById("gl");
-      const isMobile = window.innerWidth < 768;
-
-      try {
-        const renderer = new THREE.WebGLRenderer({
-          canvas,
-          alpha: true,
-          antialias: !isMobile,
-          powerPreference: "high-performance",
-        });
-        // LOWER pixel ratio = smoother on retina displays
-        renderer.setPixelRatio(
-          Math.min(window.devicePixelRatio, isMobile ? 1.2 : 1.5),
-        );
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.35;
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-        camera.position.z = 9;
-
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        scene.environment = pmrem.fromScene(
-          new RoomEnvironment(),
-          0.04,
-        ).texture;
-
-        const goldMat = new THREE.MeshStandardMaterial({
-          color: 0xe8c876,
-          metalness: 1,
-          roughness: 0.15,
-          envMapIntensity: 2.6,
-          emissive: 0x2a1f08,
-          emissiveIntensity: 0.35,
-        });
-        const chromeMat = new THREE.MeshPhysicalMaterial({
-          color: 0xdcdce4,
-          metalness: 1,
-          roughness: 0.08,
-          envMapIntensity: 3.5,
-          clearcoat: 1,
-          clearcoatRoughness: 0.05,
-          emissive: 0x1a1a22,
-          emissiveIntensity: 0.4,
-        });
-        const wireMat = new THREE.MeshBasicMaterial({
-          color: 0xe5c158,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.65,
-        });
-
-        const dirLight = new THREE.DirectionalLight(0xfff3d6, 2.6);
-        dirLight.position.set(4, 5, 6);
-        scene.add(dirLight);
-
-        const pointLight = new THREE.PointLight(0xfff2cf, 70, 25);
-        pointLight.position.set(0, 0, 4);
-        scene.add(pointLight);
-
-        const rimLight = new THREE.DirectionalLight(0xd4af37, 1.8);
-        rimLight.position.set(-5, 2, 3);
-        scene.add(rimLight);
-
-        const rimLight2 = new THREE.DirectionalLight(0xe5c158, 1.4);
-        rimLight2.position.set(5, -2, -3);
-        scene.add(rimLight2);
-
-        const hemiLight = new THREE.HemisphereLight(0xfff5d6, 0x3a3548, 0.7);
-        scene.add(hemiLight);
-
-        const ambient = new THREE.AmbientLight(0xfff5d6, 0.55);
-        scene.add(ambient);
-
-        const objects = [];
-        const items = [
-          {
-            geo: new THREE.TorusGeometry(1.7, 0.06, 16, 120),
-            mat: goldMat,
-            fx: 0,
-            fy: 0.35,
-            fz: -3.2,
-            rot: 0.07,
-          },
-          {
-            geo: new THREE.SphereGeometry(0.55, 48, 48),
-            mat: chromeMat,
-            fx: -0.44,
-            fy: -0.28,
-            fz: -1.6,
-            rot: 0.2,
-          },
-          {
-            geo: new THREE.SphereGeometry(0.42, 48, 48),
-            mat: goldMat,
-            fx: 0.44,
-            fy: 0.3,
-            fz: -1.8,
-            rot: 0.25,
-          },
-          {
-            geo: new THREE.SphereGeometry(0.72, 48, 48),
-            mat: chromeMat,
-            fx: 0.46,
-            fy: -0.34,
-            fz: -2.2,
-            rot: 0.15,
-          },
-          {
-            geo: new THREE.TetrahedronGeometry(0.62),
-            mat: goldMat,
-            fx: -0.42,
-            fy: 0.34,
-            fz: -1.4,
-            rot: 0.3,
-          },
-          {
-            geo: new THREE.SphereGeometry(0.28, 40, 40),
-            mat: chromeMat,
-            fx: -0.08,
-            fy: -0.42,
-            fz: -1.2,
-            rot: 0.35,
-          },
-          {
-            geo: new THREE.IcosahedronGeometry(1.2, 1),
-            mat: wireMat,
-            fx: 0.3,
-            fy: 0.38,
-            fz: -3.5,
-            rot: 0.1,
-          },
-          {
-            geo: new THREE.OctahedronGeometry(0.9, 0),
-            mat: wireMat,
-            fx: -0.3,
-            fy: 0.4,
-            fz: -3,
-            rot: 0.12,
-          },
-          {
-            geo: new THREE.SphereGeometry(0.22, 40, 40),
-            mat: goldMat,
-            fx: 0.15,
-            fy: 0.45,
-            fz: -2.5,
-            rot: 0.4,
-          },
-        ];
-
-        items.forEach((item) => {
-          const mesh = new THREE.Mesh(item.geo, item.mat);
-          mesh.userData = {
-            fx: item.fx,
-            fy: item.fy,
-            fz: item.fz,
-            rot: item.rot,
-            off: Math.random() * Math.PI * 2,
-          };
-          scene.add(mesh);
-          objects.push(mesh);
-        });
-
-        // Reduced orbit count for performance
-        const orbitGroup = new THREE.Group();
-        const orbitCount = 8;
-        for (let i = 0; i < orbitCount; i++) {
-          const angle = (i / orbitCount) * Math.PI * 2;
-          const p = new THREE.Mesh(
-            new THREE.SphereGeometry(0.035, 12, 12),
-            goldMat,
-          );
-          p.position.set(Math.cos(angle) * 1.1, Math.sin(angle) * 0.55, 0);
-          orbitGroup.add(p);
-        }
-        orbitGroup.userData = { fx: 0.44, fy: 0.3, fz: -1.8, rot: 0.1, off: 0 };
-        scene.add(orbitGroup);
-        objects.push(orbitGroup);
-
-        // Reduced particle count for smoother perf
-        const particleCount = isMobile ? 150 : 400;
-        const ppos = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount * 3; i += 3) {
-          ppos[i] = (Math.random() - 0.5) * 30;
-          ppos[i + 1] = (Math.random() - 0.5) * 44;
-          ppos[i + 2] = -3 - Math.random() * 12;
-        }
-        const pgeo = new THREE.BufferGeometry();
-        pgeo.setAttribute("position", new THREE.BufferAttribute(ppos, 3));
-        const particles = new THREE.Points(
-          pgeo,
-          new THREE.PointsMaterial({
-            color: 0xd4af37,
-            size: 0.05,
-            transparent: true,
-            opacity: 0.7,
-            depthWrite: false,
-          }),
-        );
-        scene.add(particles);
-
-        const resize = () => {
-          renderer.setSize(window.innerWidth, window.innerHeight, false);
-          camera.aspect = window.innerWidth / window.innerHeight;
-          camera.updateProjectionMatrix();
-        };
-        resize();
-        window.addEventListener("resize", resize, { passive: true });
-
-        const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-        window.addEventListener(
-          "pointermove",
-          (e) => {
-            pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
-            pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
-          },
-          { passive: true },
-        );
-
-        const clock = new THREE.Clock();
-        const vh = 2 * 9 * Math.tan(THREE.MathUtils.degToRad(19));
-        let lastScrollY = 0;
-        let scrollVel = 0;
-        // SMOOTHED: extra damping layer for scroll velocity
-        let smoothVel = 0;
-
-        renderer.setAnimationLoop(() => {
-          const t = clock.getElapsedTime();
-          const W = window.innerWidth,
-            H = window.innerHeight;
-
-          const sy = window.scrollY;
-          // Damped velocity calculation
-          scrollVel += (sy - lastScrollY - scrollVel) * 0.15;
-          lastScrollY = sy;
-          const rawVel = Math.max(-1, Math.min(1, scrollVel * 0.008));
-          // Second layer of smoothing so motion feels silky
-          smoothVel += (rawVel - smoothVel) * 0.12;
-          const velNorm = smoothVel;
-
-          pointer.x += (pointer.tx - pointer.x) * 0.05;
-          pointer.y += (pointer.ty - pointer.y) * 0.05;
-
-          objects.forEach((obj, i) => {
-            const u = obj.userData;
-            const px = u.fx * vh * (W / H);
-            const py = u.fy * vh + Math.sin(t * 0.4 + u.off) * 0.12;
-            obj.position.set(
-              px + pointer.x * 0.4,
-              py - pointer.y * 0.4 + velNorm * 0.15,
-              u.fz,
-            );
-            obj.rotation.x = t * u.rot + velNorm * 0.1;
-            obj.rotation.y = t * u.rot * 1.3 + u.off + velNorm * 0.08;
-            if (i === objects.length - 1) obj.rotation.z = t * 0.3;
+        function buildSprites() {
+          const light = root.getAttribute("data-theme") === "light";
+          col = light
+            ? { gold: "184,134,11", hi: "160,118,8", mul: 1.35 }
+            : { gold: "212,175,55", hi: "245,230,200", mul: 1 };
+          const s = 64;
+          glow = document.createElement("canvas");
+          glow.width = glow.height = s;
+          const g = glow.getContext("2d");
+          const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+          r.addColorStop(0, "rgba(" + col.hi + ",1)");
+          r.addColorStop(0.2, "rgba(" + col.gold + ",0.7)");
+          r.addColorStop(1, "rgba(" + col.gold + ",0)");
+          g.fillStyle = r;
+          g.fillRect(0, 0, s, s);
+          sprites = TEXTS.map((txt) => {
+            const c = document.createElement("canvas");
+            c.width = Math.ceil((txt.length * 15 + 16) * dpr);
+            c.height = Math.ceil(34 * dpr);
+            const x = c.getContext("2d");
+            x.font = "500 " + 22 * dpr + 'px "JetBrains Mono", ui-monospace, monospace';
+            x.fillStyle = "rgb(" + col.gold + ")";
+            x.textBaseline = "middle";
+            x.fillText(txt, 8 * dpr, 17 * dpr);
+            c.dw = c.width / dpr;
+            c.dh = c.height / dpr;
+            return c;
           });
+        }
 
-          particles.rotation.y = t * 0.02;
-          particles.position.y = Math.sin(t * 0.1) * 0.3 - velNorm * 0.3;
-          pointLight.position.x = pointer.x * 5;
-          pointLight.position.y = -pointer.y * 4;
+        function targetCount() {
+          return Math.round(Math.min(isMobile ? 34 : 70, (W * H) / (isMobile ? 15000 : 20000)) * quality);
+        }
+        function makeNode() {
+          return {
+            x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2,
+            r: 6 + Math.random() * 9, a: 0.4 + Math.random() * 0.5,
+            d: 0.08 + Math.random() * 0.5, ph: Math.random() * 6.28, px: 0, py: 0,
+          };
+        }
+        function makeGlyph(i) {
+          return {
+            si: i % TEXTS.length, x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.05, vy: -(0.06 + Math.random() * 0.14),
+            sc: 0.75 + Math.random() * 0.7, a: 0.12 + Math.random() * 0.14,
+            d: 0.15 + Math.random() * 0.5, rot: (Math.random() - 0.5) * 0.5,
+          };
+        }
+        function init() {
+          nodes = [];
+          for (let i = 0; i < targetCount(); i++) nodes.push(makeNode());
+          glyphs = [];
+          const gc = isMobile ? 6 : 12;
+          for (let i = 0; i < gc; i++) glyphs.push(makeGlyph(i));
+        }
+        function fit() {
+          const nw = window.innerWidth, nh = window.innerHeight;
+          if (nw !== W) {
+            const k = nw / W;
+            for (const n of nodes) n.x *= k;
+            for (const g of glyphs) g.x *= k;
+          }
+          W = nw;
+          H = nh;
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          const want = targetCount();
+          while (nodes.length < want) nodes.push(makeNode());
+          if (nodes.length > want) nodes.length = want;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
 
-          renderer.render(scene, camera);
+        function step(dt, now) {
+          const k = dt / 16.67;
+          const n = nodes.length;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+
+          /* floating code glyphs */
+          for (let i = 0; i < glyphs.length; i++) {
+            const g = glyphs[i];
+            g.y += g.vy * k;
+            g.x += g.vx * k;
+            if (g.y < -50) { g.y = H + 50; g.x = Math.random() * W; }
+            if (g.x < -60) g.x = W + 60;
+            else if (g.x > W + 60) g.x = -60;
+            const py = g.y;
+            const sp = sprites[g.si];
+            const w = sp.dw * g.sc, h2 = sp.dh * g.sc;
+            ctx.globalAlpha = Math.min(1, g.a * col.mul * (0.8 + 0.2 * Math.sin(now * 0.0008 + g.x)));
+            ctx.translate(g.x, py);
+            ctx.rotate(g.rot);
+            ctx.drawImage(sp, -w / 2, -h2 / 2, w, h2);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          /* node positions (+ scroll parallax + mouse push) */
+          for (let i = 0; i < n; i++) {
+            const o = nodes[i];
+            o.x += o.vx * k;
+            o.y += o.vy * k;
+            if (o.x < -20) o.x = W + 20;
+            else if (o.x > W + 20) o.x = -20;
+            if (o.y < -20) o.y = H + 20;
+            else if (o.y > H + 20) o.y = -20;
+            o.px = o.x;
+            o.py = o.y;
+            if (mouse.on) {
+              const dx = o.px - mouse.x, dy = o.py - mouse.y, d2 = dx * dx + dy * dy;
+              if (d2 < 14400 && d2 > 1) {
+                const d = Math.sqrt(d2), f = ((120 - d) / 120) * 0.7 * k;
+                o.x += (dx / d) * f;
+                o.y += (dy / d) * f;
+                o.px = o.x;
+                o.py += (dy / d) * f;
+              }
+            }
+          }
+
+          /* links, batched into 4 alpha buckets */
+          const segs = [[], [], [], []];
+          for (let i = 0; i < n; i++) {
+            const a = nodes[i];
+            for (let j = i + 1; j < n; j++) {
+              const b = nodes[j];
+              const dx = a.px - b.px;
+              if (dx > LINK || dx < -LINK) continue;
+              const dy = a.py - b.py;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < L2) {
+                const t = 1 - Math.sqrt(d2) / LINK;
+                segs[Math.min(3, (t * 4) | 0)].push(a.px, a.py, b.px, b.py);
+              }
+            }
+          }
+          ctx.globalAlpha = 1;
+          ctx.lineWidth = 1;
+          for (let b = 0; b < 4; b++) {
+            const s = segs[b];
+            if (!s.length) continue;
+            ctx.strokeStyle = "rgba(" + col.gold + "," + ((b + 1) / 4) * 0.2 * col.mul + ")";
+            ctx.beginPath();
+            for (let q = 0; q < s.length; q += 4) {
+              ctx.moveTo(s[q], s[q + 1]);
+              ctx.lineTo(s[q + 2], s[q + 3]);
+            }
+            ctx.stroke();
+          }
+
+          /* lines from the pointer to nearby nodes */
+          if (mouse.on) {
+            for (let i = 0; i < n; i++) {
+              const o = nodes[i];
+              const dx = o.px - mouse.x, dy = o.py - mouse.y, d2 = dx * dx + dy * dy;
+              if (d2 < 28900) {
+                ctx.strokeStyle = "rgba(" + col.hi + "," + (1 - Math.sqrt(d2) / 170) * 0.45 + ")";
+                ctx.beginPath();
+                ctx.moveTo(mouse.x, mouse.y);
+                ctx.lineTo(o.px, o.py);
+                ctx.stroke();
+              }
+            }
+          }
+
+          /* data packets travelling along links */
+          if (pulses.length < (isMobile ? 3 : 6) && n > 2 && Math.random() < 0.05) {
+            const i = (Math.random() * n) | 0;
+            const a = nodes[i];
+            for (let q = 1; q < n; q++) {
+              const b = nodes[(i + q) % n];
+              const dx = a.px - b.px, dy = a.py - b.py;
+              if (dx * dx + dy * dy < L2) {
+                pulses.push({ a, b, t: 0, sp: 0.0009 + Math.random() * 0.0007 });
+                break;
+              }
+            }
+          }
+          for (let i = pulses.length - 1; i >= 0; i--) {
+            const p = pulses[i];
+            p.t += dt * p.sp;
+            if (p.t >= 1) { pulses.splice(i, 1); continue; }
+            const e = p.t < 0.5 ? 2 * p.t * p.t : 1 - Math.pow(-2 * p.t + 2, 2) / 2;
+            ctx.globalAlpha = Math.sin(p.t * Math.PI);
+            ctx.drawImage(glow, p.a.px + (p.b.px - p.a.px) * e - 11, p.a.py + (p.b.py - p.a.py) * e - 11, 22, 22);
+          }
+
+          /* nodes */
+          for (let i = 0; i < n; i++) {
+            const o = nodes[i];
+            ctx.globalAlpha = Math.min(1, o.a * col.mul * (0.8 + 0.2 * Math.sin(now * 0.002 + o.ph)));
+            ctx.drawImage(glow, o.px - o.r, o.py - o.r, o.r * 2, o.r * 2);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        buildSprites();
+        init();
+        fit();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildSprites);
+
+        window.addEventListener("scroll", () => {
+          scrolling = true;
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(() => { scrolling = false; }, 140);
+        }, { passive: true });
+        window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
+        document.addEventListener("mouseleave", () => { mouse.on = false; });
+        window.addEventListener("resize", () => { fit(); if (reduce) step(0, 0); }, { passive: true });
+        new MutationObserver(() => { buildSprites(); if (reduce) step(0, 0); }).observe(root, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
         });
-      } catch (err) {
-        canvas.style.display = "none";
-      }
+
+        let last = 0, acc = 0, nf = 0, warm = true;
+        function frame(now) {
+          requestAnimationFrame(frame);
+          if (document.hidden) return;
+          if (scrolling) { last = now; return; } /* freeze while scrolling = buttery scroll */
+          const dt = now - last;
+          if (dt < 26) return; /* ~30fps: smooth enough for a slow background, far lighter on the page */
+          last = now;
+          acc += Math.min(dt, 100);
+          if (++nf === 60) {
+            if (!warm && acc / nf > 48 && quality > 0.5) {
+              quality *= 0.75;
+              nodes.length = Math.max(20, Math.round(nodes.length * 0.75));
+            }
+            warm = false;
+            acc = 0;
+            nf = 0;
+          }
+          step(Math.min(dt, 60), now);
+        }
+        if (reduce) step(0, 0);
+        else requestAnimationFrame(frame);
+      })();
     </script>
 
     <script>
@@ -3758,84 +3958,64 @@
         });
       })();
 
-      /* SCROLL FX + timeline fill integrated */
+      /* SCROLL FX + timeline fill (optimized: reads first, writes after) */
       (function scrollFx() {
-        const bar = document.getElementById("scrollBar");
-        const ring = document.getElementById("ringFg");
-        const stPct = document.getElementById("stPct");
-        const stBtn = document.getElementById("scrollTop");
+        const $ = (id) => document.getElementById(id);
+        const bar = $("scrollBar"), ring = $("ringFg"), stPct = $("stPct"), stBtn = $("scrollTop");
+        const viewing = $("lnViewing"), links = $("lnLinks"), fill = $("lnFill");
         const sideItems = document.querySelectorAll(".side-item");
         const navLinks = document.querySelectorAll("[data-nav]");
-        const viewing = document.getElementById("lnViewing");
-        const links = document.getElementById("lnLinks");
-        const fill = document.getElementById("lnFill");
-
-        const sections = Array.from(
-          document.querySelectorAll(
-            "#top, #about, #stack, #services, #toolkit, #contact",
-          ),
-        );
+        const ids = ["top", "about", "stack", "services", "projects", "toolkit", "contact"];
+        const sections = ids.map((id) => $(id)).filter(Boolean);
         const labelMap = {
-          top: "Home",
-          about: "About",
-          stack: "Stack",
-          services: "Services",
-          toolkit: "Toolkit",
-          contact: "Contact",
+          top: "Home", about: "About", stack: "Stack", services: "Services",
+          projects: "Projects", toolkit: "Toolkit", contact: "Contact",
         };
-
         const CIRC = 131.95;
-        let ticking = false;
-        let lastActive = "top";
+        let tops = [], max = 1, lastActive = "", lastPct = -1, lastShow = null, ticking = false;
+
+        function measure() {
+          tops = sections.map((s) => s.offsetTop);
+          max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          lastActive = "";
+        }
 
         function update() {
-          const max =
-            document.documentElement.scrollHeight - window.innerHeight;
-          const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0;
-          if (bar) bar.style.width = pct + "%";
-          if (ring) ring.style.strokeDashoffset = CIRC - (pct / 100) * CIRC;
-          if (stPct) stPct.textContent = Math.round(pct) + "%";
-          if (stBtn) {
-            if (window.scrollY > 400) stBtn.classList.add("visible");
-            else stBtn.classList.remove("visible");
-          }
-
-          const mid = window.scrollY + window.innerHeight * 0.4;
-          let activeId = "top";
-          for (const s of sections) {
-            if (s.offsetTop <= mid) activeId = s.id;
-          }
-
-          // Update side items + left nav items
-          sideItems.forEach((d) => {
-            const href = d.getAttribute("href") || "";
-            d.classList.toggle("active", href === "#" + activeId);
-          });
-          navLinks.forEach((a) => {
-            const href = a.getAttribute("href") || "";
-            a.classList.toggle("active", href === "#" + activeId);
-          });
-
-          // Update timeline fill on every scroll frame (real-time feel)
-          if (links && fill) {
-            const activeLink = links.querySelector("a.active");
-            if (activeLink) {
-              const linksRect = links.getBoundingClientRect();
-              const activeRect = activeLink.getBoundingClientRect();
-              const startOffset = 22;
-              const dotCenterY =
-                activeRect.top + activeRect.height / 2 - linksRect.top;
-              const h = Math.max(0, dotCenterY - startOffset);
-              fill.style.height = h + "px";
-            }
-          }
-
-          if (viewing && activeId !== lastActive) {
-            viewing.textContent = labelMap[activeId] || "Home";
-            lastActive = activeId;
-          }
-
           ticking = false;
+          const y = window.scrollY;
+          const mid = y + window.innerHeight * 0.4;
+          let idx = 0;
+          for (let i = 0; i < tops.length; i++) if (tops[i] <= mid) idx = i;
+          const id = sections[idx].id;
+
+          /* reads */
+          let fillH = null;
+          if (id !== lastActive && links && fill) {
+            const a = links.querySelector('a[href="#' + id + '"]');
+            if (a) fillH = Math.max(0, a.offsetTop + a.offsetHeight / 2 - 22);
+          }
+
+          /* writes */
+          const pct = Math.min(100, (y / max) * 100);
+          if (bar) bar.style.width = pct + "%";
+          const r = Math.round(pct);
+          if (r !== lastPct) {
+            lastPct = r;
+            if (ring) ring.style.strokeDashoffset = CIRC - (pct / 100) * CIRC;
+            if (stPct) stPct.textContent = r + "%";
+          }
+          const show = y > 400;
+          if (stBtn && show !== lastShow) {
+            lastShow = show;
+            stBtn.classList.toggle("visible", show);
+          }
+          if (id !== lastActive) {
+            lastActive = id;
+            sideItems.forEach((d) => d.classList.toggle("active", (d.getAttribute("href") || "") === "#" + id));
+            navLinks.forEach((a) => a.classList.toggle("active", (a.getAttribute("href") || "") === "#" + id));
+            if (viewing) viewing.textContent = labelMap[id] || "Home";
+            if (fillH !== null) fill.style.height = fillH + "px";
+          }
         }
 
         function onScroll() {
@@ -3843,8 +4023,13 @@
           ticking = true;
           requestAnimationFrame(update);
         }
+        function remeasure() { measure(); onScroll(); }
+
         window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll, { passive: true });
+        window.addEventListener("resize", remeasure, { passive: true });
+        window.addEventListener("load", remeasure);
+        if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(document.body);
+        measure();
         update();
       })();
 
