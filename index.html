@@ -2641,47 +2641,113 @@
           cursor: auto !important;
         }
       }
-    
+
       /* ============================================================
          PERFORMANCE (lag fix): same look, far cheaper on the GPU
          ============================================================ */
-      .ambient .orb-1 { filter: none; opacity: 0.8; }
-      .ambient .orb-2 { filter: none; opacity: 0.75; }
+      .ambient .orb-1 {
+        filter: none;
+        opacity: 0.8;
+      }
+      .ambient .orb-2 {
+        filter: none;
+        opacity: 0.75;
+      }
       .ambient .beam {
         filter: none;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 30%,
+          #000 70%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 30%,
+          #000 70%,
+          transparent
+        );
       }
-      .ambient::after { mix-blend-mode: normal; background-size: 200px 200px; opacity: 0.03; }
-      .stack-card { will-change: transform, opacity; }
-      .contact-card { will-change: transform; }
-      .rv.in { will-change: auto; }
-      .hero-title .line.in > span { filter: none; }
-      .stack-card, .contact-card {
+      .ambient::after {
+        mix-blend-mode: normal;
+        background-size: 200px 200px;
+        opacity: 0.03;
+      }
+      .stack-card {
+        will-change: transform, opacity;
+      }
+      .contact-card {
+        will-change: transform;
+      }
+      .rv.in {
+        will-change: auto;
+      }
+      .hero-title .line.in > span {
+        filter: none;
+      }
+      .stack-card,
+      .contact-card {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         background: color-mix(in srgb, var(--bg) 80%, var(--glass));
       }
-      .stat, .side-nav, .scroll-top, .header, .btn, .ci-item, .field input, .field textarea, .ln-socials a {
+      .stat,
+      .side-nav,
+      .scroll-top,
+      .header,
+      .btn,
+      .ci-item,
+      .field input,
+      .field textarea,
+      .ln-socials a {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
-      .side-nav { background: color-mix(in srgb, var(--bg) 90%, transparent); }
-      .header, .scroll-top { background: color-mix(in srgb, var(--bg) 88%, transparent); }
-      .stat, .ci-item { background: color-mix(in srgb, var(--bg) 70%, var(--glass)); }
-      .field input, .field textarea { background: color-mix(in srgb, var(--bg) 75%, var(--glass)); }
+      .side-nav {
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+      }
+      .header,
+      .scroll-top {
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+      }
+      .stat,
+      .ci-item {
+        background: color-mix(in srgb, var(--bg) 70%, var(--glass));
+      }
+      .field input,
+      .field textarea {
+        background: color-mix(in srgb, var(--bg) 75%, var(--glass));
+      }
       /* no permanent 3D layers: depth effect only while hovering a card */
-      .stack-card > * { transform: none; transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); }
-      .stack-card.in:hover > * { transform: translateZ(30px); }
+      .stack-card > * {
+        transform: none;
+        transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .stack-card.in:hover > * {
+        transform: translateZ(30px);
+      }
 
       /* ============================================================
          NAV: 7 items fit on short screens
          ============================================================ */
-      .fullscreen-menu.open .menu-links a:nth-child(7) { transition-delay: 0.45s; }
+      .fullscreen-menu.open .menu-links a:nth-child(7) {
+        transition-delay: 0.45s;
+      }
       @media (max-height: 760px) {
-        .ln-brand { padding-bottom: 1rem; margin-bottom: 1rem; }
-        .ln-links a { padding: 0.55rem 0.9rem; }
-        .ln-foot { gap: 0.6rem; padding-top: 1rem; margin-top: 1rem; }
+        .ln-brand {
+          padding-bottom: 1rem;
+          margin-bottom: 1rem;
+        }
+        .ln-links a {
+          padding: 0.55rem 0.9rem;
+        }
+        .ln-foot {
+          gap: 0.6rem;
+          padding-top: 1rem;
+          margin-top: 1rem;
+        }
       }
 
       /* ============================================================
@@ -2693,8 +2759,15 @@
         gap: 1.5rem;
         perspective: 1200px;
       }
-      .project-card { min-height: 0; padding: 1.4rem 1.4rem 1.8rem; }
-      .project-card .stack-tag { background: color-mix(in srgb, var(--bg) 70%, transparent); top: 1.4rem; right: 1.4rem; }
+      .project-card {
+        min-height: 0;
+        padding: 1.4rem 1.4rem 1.8rem;
+      }
+      .project-card .stack-tag {
+        background: color-mix(in srgb, var(--bg) 70%, transparent);
+        top: 1.4rem;
+        right: 1.4rem;
+      }
       .proj-thumb {
         position: relative;
         height: 170px;
@@ -2705,7 +2778,11 @@
         place-items: center;
         border: 1px solid var(--border);
         background:
-          radial-gradient(120% 120% at 20% 0%, var(--gold-glow), transparent 60%),
+          radial-gradient(
+            120% 120% at 20% 0%,
+            var(--gold-glow),
+            transparent 60%
+          ),
           linear-gradient(135deg, var(--surface-2), var(--surface));
       }
       .proj-thumb::before {
@@ -2726,8 +2803,12 @@
         color: var(--gold);
         transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
       }
-      .proj-thumb span { opacity: 0; }
-      .proj-thumb.noimg span { opacity: 1; }
+      .proj-thumb span {
+        opacity: 0;
+      }
+      .proj-thumb.noimg span {
+        opacity: 1;
+      }
       .proj-thumb img {
         position: absolute;
         inset: 0;
@@ -2737,8 +2818,12 @@
         transform: scale(1.02);
         transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
       }
-      .project-card:hover .proj-thumb img { transform: scale(1.08); }
-      .project-card:hover .proj-thumb::after { opacity: 0.55; }
+      .project-card:hover .proj-thumb img {
+        transform: scale(1.08);
+      }
+      .project-card:hover .proj-thumb::after {
+        opacity: 0.55;
+      }
       .proj-thumb::after {
         content: "";
         position: absolute;
@@ -2747,11 +2832,22 @@
         transition: opacity 0.5s;
         background:
           linear-gradient(rgba(10, 10, 12, 0.34), rgba(10, 10, 12, 0.34)),
-          linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--bg) 65%, transparent)),
+          linear-gradient(
+            180deg,
+            transparent 45%,
+            color-mix(in srgb, var(--bg) 65%, transparent)
+          ),
           linear-gradient(135deg, var(--gold-soft), transparent 60%);
       }
-      .project-card:hover .proj-thumb span { transform: scale(1.12) rotate(-4deg); }
-      .proj-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.1rem 0 1.3rem; }
+      .project-card:hover .proj-thumb span {
+        transform: scale(1.12) rotate(-4deg);
+      }
+      .proj-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 1.1rem 0 1.3rem;
+      }
       .proj-tech span {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.6rem;
@@ -2762,7 +2858,11 @@
         border-radius: 100px;
         background: var(--surface);
       }
-      .proj-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+      .proj-links {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
       .proj-links a {
         display: inline-flex;
         align-items: center;
@@ -2772,13 +2872,31 @@
         font-weight: 500;
         color: var(--text);
         border: 1px solid var(--border-hi);
-        transition: background 0.3s, color 0.3s, border-color 0.3s;
+        transition:
+          background 0.3s,
+          color 0.3s,
+          border-color 0.3s;
       }
-      .proj-links a:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
-      .proj-links a.primary { background: var(--gold); color: var(--bg); border-color: var(--gold); }
-      .proj-links a.primary:hover { background: transparent; color: var(--gold); }
-      .proj-more { display: flex; justify-content: center; margin-top: 3.5rem; }
-        </style>
+      .proj-links a:hover {
+        background: var(--gold);
+        color: var(--bg);
+        border-color: var(--gold);
+      }
+      .proj-links a.primary {
+        background: var(--gold);
+        color: var(--bg);
+        border-color: var(--gold);
+      }
+      .proj-links a.primary:hover {
+        background: transparent;
+        color: var(--gold);
+      }
+      .proj-more {
+        display: flex;
+        justify-content: center;
+        margin-top: 3.5rem;
+      }
+    </style>
   </head>
 
   <body>
@@ -2961,7 +3079,8 @@
         ><span class="marker"></span>
       </a>
       <a href="#projects" class="side-item" data-go>
-        <span class="label">Projects</span><span class="num">05</span><span class="marker"></span>
+        <span class="label">Projects</span><span class="num">05</span
+        ><span class="marker"></span>
       </a>
       <a href="#toolkit" class="side-item" data-go>
         <span class="label">Toolkit</span><span class="num">06</span
@@ -3313,66 +3432,261 @@
           <h2 class="sec-title">Selected <em>work.</em></h2>
         </div>
         <div class="projects-grid">
-        <article class="stack-card project-card">
-          <span class="glow"></span>
-          <span class="stack-tag">E-commerce</span>
-          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=70&auto=format&fit=crop" alt="Shopsy preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>S</span></div>
-          <h3>Shopsy</h3>
-          <p>Online store with cart, Stripe checkout, order tracking and an admin panel for inventory.</p>
-          <div class="proj-tech"><span>React</span><span>Redux</span><span>Node.js</span><span>MongoDB</span><span>Stripe</span></div>
-          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/shopsy" target="_blank" rel="noopener">Source code</a></div>
-        </article>
-        <article class="stack-card project-card">
-          <span class="glow"></span>
-          <span class="stack-tag">Real-time</span>
-          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=70&auto=format&fit=crop" alt="ChatWave preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>C</span></div>
-          <h3>ChatWave</h3>
-          <p>Live messaging with private rooms, typing indicators and online presence.</p>
-          <div class="proj-tech"><span>React</span><span>Socket.io</span><span>Express</span><span>MongoDB</span></div>
-          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/chatwave" target="_blank" rel="noopener">Source code</a></div>
-        </article>
-        <article class="stack-card project-card">
-          <span class="glow"></span>
-          <span class="stack-tag">SaaS</span>
-          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=70&auto=format&fit=crop" alt="TaskFlow preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>T</span></div>
-          <h3>TaskFlow</h3>
-          <p>Kanban project manager with drag and drop boards, teams and role-based access.</p>
-          <div class="proj-tech"><span>React</span><span>JWT</span><span>MongoDB</span><span>Tailwind</span></div>
-          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/taskflow" target="_blank" rel="noopener">Source code</a></div>
-        </article>
-        <article class="stack-card project-card">
-          <span class="glow"></span>
-          <span class="stack-tag">CMS</span>
-          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=70&auto=format&fit=crop" alt="DevBlog preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>D</span></div>
-          <h3>DevBlog</h3>
-          <p>Markdown blogging platform with an admin dashboard, image uploads and SEO-ready pages.</p>
-          <div class="proj-tech"><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Cloudinary</span></div>
-          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/devblog" target="_blank" rel="noopener">Source code</a></div>
-        </article>
-        <article class="stack-card project-card">
-          <span class="glow"></span>
-          <span class="stack-tag">Booking</span>
-          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=70&auto=format&fit=crop" alt="MediBook preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>M</span></div>
-          <h3>MediBook</h3>
-          <p>Clinic appointment booking with doctor schedules, email reminders and patient history.</p>
-          <div class="proj-tech"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Nodemailer</span></div>
-          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/medibook" target="_blank" rel="noopener">Source code</a></div>
-        </article>
-        <article class="stack-card project-card">
-          <span class="glow"></span>
-          <span class="stack-tag">Dashboard</span>
-          <div class="proj-thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=70&auto=format&fit=crop" alt="PulseBoard preview" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"><span>P</span></div>
-          <h3>PulseBoard</h3>
-          <p>Live analytics dashboard with charts, filters and CSV export for sales data.</p>
-          <div class="proj-tech"><span>React</span><span>Express</span><span>MongoDB</span><span>Chart.js</span></div>
-          <div class="proj-links"><a class="primary" href="https://your-live-link.com" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/your-username/pulseboard" target="_blank" rel="noopener">Source code</a></div>
-        </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">E-commerce</span>
+            <div class="proj-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=70&auto=format&fit=crop"
+                alt="Shopsy preview"
+                loading="lazy"
+                decoding="async"
+                onerror="
+                  this.parentNode.classList.add('noimg');
+                  this.remove();
+                "
+              /><span>S</span>
+            </div>
+            <h3>Shopsy</h3>
+            <p>
+              Online store with cart, Stripe checkout, order tracking and an
+              admin panel for inventory.
+            </p>
+            <div class="proj-tech">
+              <span>React</span><span>Redux</span><span>Node.js</span
+              ><span>MongoDB</span><span>Stripe</span>
+            </div>
+            <div class="proj-links">
+              <a
+                class="primary"
+                href="https://your-live-link.com"
+                target="_blank"
+                rel="noopener"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/your-username/shopsy"
+                target="_blank"
+                rel="noopener"
+                >Source code</a
+              >
+            </div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">Real-time</span>
+            <div class="proj-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=70&auto=format&fit=crop"
+                alt="ChatWave preview"
+                loading="lazy"
+                decoding="async"
+                onerror="
+                  this.parentNode.classList.add('noimg');
+                  this.remove();
+                "
+              /><span>C</span>
+            </div>
+            <h3>ChatWave</h3>
+            <p>
+              Live messaging with private rooms, typing indicators and online
+              presence.
+            </p>
+            <div class="proj-tech">
+              <span>React</span><span>Socket.io</span><span>Express</span
+              ><span>MongoDB</span>
+            </div>
+            <div class="proj-links">
+              <a
+                class="primary"
+                href="https://your-live-link.com"
+                target="_blank"
+                rel="noopener"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/your-username/chatwave"
+                target="_blank"
+                rel="noopener"
+                >Source code</a
+              >
+            </div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">SaaS</span>
+            <div class="proj-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=70&auto=format&fit=crop"
+                alt="TaskFlow preview"
+                loading="lazy"
+                decoding="async"
+                onerror="
+                  this.parentNode.classList.add('noimg');
+                  this.remove();
+                "
+              /><span>T</span>
+            </div>
+            <h3>TaskFlow</h3>
+            <p>
+              Kanban project manager with drag and drop boards, teams and
+              role-based access.
+            </p>
+            <div class="proj-tech">
+              <span>React</span><span>JWT</span><span>MongoDB</span
+              ><span>Tailwind</span>
+            </div>
+            <div class="proj-links">
+              <a
+                class="primary"
+                href="https://your-live-link.com"
+                target="_blank"
+                rel="noopener"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/your-username/taskflow"
+                target="_blank"
+                rel="noopener"
+                >Source code</a
+              >
+            </div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">CMS</span>
+            <div class="proj-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=70&auto=format&fit=crop"
+                alt="DevBlog preview"
+                loading="lazy"
+                decoding="async"
+                onerror="
+                  this.parentNode.classList.add('noimg');
+                  this.remove();
+                "
+              /><span>D</span>
+            </div>
+            <h3>DevBlog</h3>
+            <p>
+              Markdown blogging platform with an admin dashboard, image uploads
+              and SEO-ready pages.
+            </p>
+            <div class="proj-tech">
+              <span>Node.js</span><span>Express</span><span>MongoDB</span
+              ><span>Cloudinary</span>
+            </div>
+            <div class="proj-links">
+              <a
+                class="primary"
+                href="https://your-live-link.com"
+                target="_blank"
+                rel="noopener"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/your-username/devblog"
+                target="_blank"
+                rel="noopener"
+                >Source code</a
+              >
+            </div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">Booking</span>
+            <div class="proj-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=70&auto=format&fit=crop"
+                alt="MediBook preview"
+                loading="lazy"
+                decoding="async"
+                onerror="
+                  this.parentNode.classList.add('noimg');
+                  this.remove();
+                "
+              /><span>M</span>
+            </div>
+            <h3>MediBook</h3>
+            <p>
+              Clinic appointment booking with doctor schedules, email reminders
+              and patient history.
+            </p>
+            <div class="proj-tech">
+              <span>React</span><span>Node.js</span><span>MongoDB</span
+              ><span>Nodemailer</span>
+            </div>
+            <div class="proj-links">
+              <a
+                class="primary"
+                href="https://your-live-link.com"
+                target="_blank"
+                rel="noopener"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/your-username/medibook"
+                target="_blank"
+                rel="noopener"
+                >Source code</a
+              >
+            </div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">Dashboard</span>
+            <div class="proj-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=70&auto=format&fit=crop"
+                alt="PulseBoard preview"
+                loading="lazy"
+                decoding="async"
+                onerror="
+                  this.parentNode.classList.add('noimg');
+                  this.remove();
+                "
+              /><span>P</span>
+            </div>
+            <h3>PulseBoard</h3>
+            <p>
+              Live analytics dashboard with charts, filters and CSV export for
+              sales data.
+            </p>
+            <div class="proj-tech">
+              <span>React</span><span>Express</span><span>MongoDB</span
+              ><span>Chart.js</span>
+            </div>
+            <div class="proj-links">
+              <a
+                class="primary"
+                href="https://your-live-link.com"
+                target="_blank"
+                rel="noopener"
+                >Live demo ↗</a
+              ><a
+                href="https://github.com/your-username/pulseboard"
+                target="_blank"
+                rel="noopener"
+                >Source code</a
+              >
+            </div>
+          </article>
         </div>
         <div class="proj-more rv">
-          <a href="https://github.com/your-username" target="_blank" rel="noopener" class="btn magnet">
+          <a
+            href="https://github.com/your-username"
+            target="_blank"
+            rel="noopener"
+            class="btn magnet"
+          >
             <span>See more on GitHub</span>
             <span class="arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px"><path d="M7 17L17 7M17 7H8M17 7v9" /></svg>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="width: 16px; height: 16px"
+              >
+                <path d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
             </span>
           </a>
         </div>
@@ -3528,265 +3842,441 @@
     </footer>
 
     <script>
-      /* BACKGROUND: light 2D "data network" - drifting nodes, data packets, floating code glyphs */
-      (function bg() {
-        const canvas = document.getElementById("gl");
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) {
-          canvas.style.display = "none";
-          return;
+      /* UPGRADE: hover web + theme wipe + liquid glass cursor + safe links */
+
+      /* ===== APNE ASLI LINKS YAHAN DAALO (khali = "coming soon") ===== */
+      const LINKS = {
+        github: "",
+        linkedin: "",
+        twitter: "",
+        website: "",
+        projects: {
+          Shopsy: { live: "", code: "" },
+          ChatWave: { live: "", code: "" },
+          TaskFlow: { live: "", code: "" },
+          DevBlog: { live: "", code: "" },
+          MediBook: { live: "", code: "" },
+          PulseBoard: { live: "", code: "" },
+        },
+      };
+
+      (function links() {
+        function set(a, url, emptyText) {
+          if (!a) return;
+          if (url) {
+            a.href = url;
+            a.target = "_blank";
+            a.rel = "noopener";
+            return;
+          }
+          a.removeAttribute("href");
+          a.removeAttribute("target");
+          a.style.opacity = "0.5";
+          a.title = "Link coming soon";
+          if (emptyText) a.textContent = emptyText;
         }
-        const root = document.documentElement;
-        const isMobile = window.innerWidth < 768;
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const dpr = 1; /* soft background: 1x canvas keeps it very light */
-        const LINK = isMobile ? 110 : 150;
-        const L2 = LINK * LINK;
-        const TEXTS = ["{ }", "</>", "=>", "[ ]", "( )", "&&", "npm", "JWT", "API", "$ _", "0x", "::"];
-        let W = window.innerWidth, H = window.innerHeight;
-        let nodes = [], glyphs = [], pulses = [], sprites = [], glow = null;
-        let col = { gold: "212,175,55", hi: "245,230,200", mul: 1 };
-        let quality = 1;
-        let scrolling = false, scrollTimer = 0;
-        const mouse = { x: -9999, y: -9999, on: false };
-
-        function buildSprites() {
-          const light = root.getAttribute("data-theme") === "light";
-          col = light
-            ? { gold: "184,134,11", hi: "160,118,8", mul: 1.35 }
-            : { gold: "212,175,55", hi: "245,230,200", mul: 1 };
-          const s = 64;
-          glow = document.createElement("canvas");
-          glow.width = glow.height = s;
-          const g = glow.getContext("2d");
-          const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-          r.addColorStop(0, "rgba(" + col.hi + ",1)");
-          r.addColorStop(0.2, "rgba(" + col.gold + ",0.7)");
-          r.addColorStop(1, "rgba(" + col.gold + ",0)");
-          g.fillStyle = r;
-          g.fillRect(0, 0, s, s);
-          sprites = TEXTS.map((txt) => {
-            const c = document.createElement("canvas");
-            c.width = Math.ceil((txt.length * 15 + 16) * dpr);
-            c.height = Math.ceil(34 * dpr);
-            const x = c.getContext("2d");
-            x.font = "500 " + 22 * dpr + 'px "JetBrains Mono", ui-monospace, monospace';
-            x.fillStyle = "rgb(" + col.gold + ")";
-            x.textBaseline = "middle";
-            x.fillText(txt, 8 * dpr, 17 * dpr);
-            c.dw = c.width / dpr;
-            c.dh = c.height / dpr;
-            return c;
-          });
-        }
-
-        function targetCount() {
-          return Math.round(Math.min(isMobile ? 34 : 70, (W * H) / (isMobile ? 15000 : 20000)) * quality);
-        }
-        function makeNode() {
-          return {
-            x: Math.random() * W, y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.2, vy: (Math.random() - 0.5) * 0.2,
-            r: 6 + Math.random() * 9, a: 0.4 + Math.random() * 0.5,
-            d: 0.08 + Math.random() * 0.5, ph: Math.random() * 6.28, px: 0, py: 0,
-          };
-        }
-        function makeGlyph(i) {
-          return {
-            si: i % TEXTS.length, x: Math.random() * W, y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.05, vy: -(0.06 + Math.random() * 0.14),
-            sc: 0.75 + Math.random() * 0.7, a: 0.12 + Math.random() * 0.14,
-            d: 0.15 + Math.random() * 0.5, rot: (Math.random() - 0.5) * 0.5,
-          };
-        }
-        function init() {
-          nodes = [];
-          for (let i = 0; i < targetCount(); i++) nodes.push(makeNode());
-          glyphs = [];
-          const gc = isMobile ? 6 : 12;
-          for (let i = 0; i < gc; i++) glyphs.push(makeGlyph(i));
-        }
-        function fit() {
-          const nw = window.innerWidth, nh = window.innerHeight;
-          if (nw !== W) {
-            const k = nw / W;
-            for (const n of nodes) n.x *= k;
-            for (const g of glyphs) g.x *= k;
-          }
-          W = nw;
-          H = nh;
-          canvas.width = Math.round(W * dpr);
-          canvas.height = Math.round(H * dpr);
-          const want = targetCount();
-          while (nodes.length < want) nodes.push(makeNode());
-          if (nodes.length > want) nodes.length = want;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        function step(dt, now) {
-          const k = dt / 16.67;
-          const n = nodes.length;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, W, H);
-
-          /* floating code glyphs */
-          for (let i = 0; i < glyphs.length; i++) {
-            const g = glyphs[i];
-            g.y += g.vy * k;
-            g.x += g.vx * k;
-            if (g.y < -50) { g.y = H + 50; g.x = Math.random() * W; }
-            if (g.x < -60) g.x = W + 60;
-            else if (g.x > W + 60) g.x = -60;
-            const py = g.y;
-            const sp = sprites[g.si];
-            const w = sp.dw * g.sc, h2 = sp.dh * g.sc;
-            ctx.globalAlpha = Math.min(1, g.a * col.mul * (0.8 + 0.2 * Math.sin(now * 0.0008 + g.x)));
-            ctx.translate(g.x, py);
-            ctx.rotate(g.rot);
-            ctx.drawImage(sp, -w / 2, -h2 / 2, w, h2);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          }
-
-          /* node positions (+ scroll parallax + mouse push) */
-          for (let i = 0; i < n; i++) {
-            const o = nodes[i];
-            o.x += o.vx * k;
-            o.y += o.vy * k;
-            if (o.x < -20) o.x = W + 20;
-            else if (o.x > W + 20) o.x = -20;
-            if (o.y < -20) o.y = H + 20;
-            else if (o.y > H + 20) o.y = -20;
-            o.px = o.x;
-            o.py = o.y;
-            if (mouse.on) {
-              const dx = o.px - mouse.x, dy = o.py - mouse.y, d2 = dx * dx + dy * dy;
-              if (d2 < 14400 && d2 > 1) {
-                const d = Math.sqrt(d2), f = ((120 - d) / 120) * 0.7 * k;
-                o.x += (dx / d) * f;
-                o.y += (dy / d) * f;
-                o.px = o.x;
-                o.py += (dy / d) * f;
-              }
-            }
-          }
-
-          /* links, batched into 4 alpha buckets */
-          const segs = [[], [], [], []];
-          for (let i = 0; i < n; i++) {
-            const a = nodes[i];
-            for (let j = i + 1; j < n; j++) {
-              const b = nodes[j];
-              const dx = a.px - b.px;
-              if (dx > LINK || dx < -LINK) continue;
-              const dy = a.py - b.py;
-              const d2 = dx * dx + dy * dy;
-              if (d2 < L2) {
-                const t = 1 - Math.sqrt(d2) / LINK;
-                segs[Math.min(3, (t * 4) | 0)].push(a.px, a.py, b.px, b.py);
-              }
-            }
-          }
-          ctx.globalAlpha = 1;
-          ctx.lineWidth = 1;
-          for (let b = 0; b < 4; b++) {
-            const s = segs[b];
-            if (!s.length) continue;
-            ctx.strokeStyle = "rgba(" + col.gold + "," + ((b + 1) / 4) * 0.2 * col.mul + ")";
-            ctx.beginPath();
-            for (let q = 0; q < s.length; q += 4) {
-              ctx.moveTo(s[q], s[q + 1]);
-              ctx.lineTo(s[q + 2], s[q + 3]);
-            }
-            ctx.stroke();
-          }
-
-          /* lines from the pointer to nearby nodes */
-          if (mouse.on) {
-            for (let i = 0; i < n; i++) {
-              const o = nodes[i];
-              const dx = o.px - mouse.x, dy = o.py - mouse.y, d2 = dx * dx + dy * dy;
-              if (d2 < 28900) {
-                ctx.strokeStyle = "rgba(" + col.hi + "," + (1 - Math.sqrt(d2) / 170) * 0.45 + ")";
-                ctx.beginPath();
-                ctx.moveTo(mouse.x, mouse.y);
-                ctx.lineTo(o.px, o.py);
-                ctx.stroke();
-              }
-            }
-          }
-
-          /* data packets travelling along links */
-          if (pulses.length < (isMobile ? 3 : 6) && n > 2 && Math.random() < 0.05) {
-            const i = (Math.random() * n) | 0;
-            const a = nodes[i];
-            for (let q = 1; q < n; q++) {
-              const b = nodes[(i + q) % n];
-              const dx = a.px - b.px, dy = a.py - b.py;
-              if (dx * dx + dy * dy < L2) {
-                pulses.push({ a, b, t: 0, sp: 0.0009 + Math.random() * 0.0007 });
-                break;
-              }
-            }
-          }
-          for (let i = pulses.length - 1; i >= 0; i--) {
-            const p = pulses[i];
-            p.t += dt * p.sp;
-            if (p.t >= 1) { pulses.splice(i, 1); continue; }
-            const e = p.t < 0.5 ? 2 * p.t * p.t : 1 - Math.pow(-2 * p.t + 2, 2) / 2;
-            ctx.globalAlpha = Math.sin(p.t * Math.PI);
-            ctx.drawImage(glow, p.a.px + (p.b.px - p.a.px) * e - 11, p.a.py + (p.b.py - p.a.py) * e - 11, 22, 22);
-          }
-
-          /* nodes */
-          for (let i = 0; i < n; i++) {
-            const o = nodes[i];
-            ctx.globalAlpha = Math.min(1, o.a * col.mul * (0.8 + 0.2 * Math.sin(now * 0.002 + o.ph)));
-            ctx.drawImage(glow, o.px - o.r, o.py - o.r, o.r * 2, o.r * 2);
-          }
-          ctx.globalAlpha = 1;
-        }
-
-        buildSprites();
-        init();
-        fit();
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildSprites);
-
-        window.addEventListener("scroll", () => {
-          scrolling = true;
-          clearTimeout(scrollTimer);
-          scrollTimer = setTimeout(() => { scrolling = false; }, 140);
-        }, { passive: true });
-        window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
-        document.addEventListener("mouseleave", () => { mouse.on = false; });
-        window.addEventListener("resize", () => { fit(); if (reduce) step(0, 0); }, { passive: true });
-        new MutationObserver(() => { buildSprites(); if (reduce) step(0, 0); }).observe(root, {
-          attributes: true,
-          attributeFilter: ["data-theme"],
+        document.querySelectorAll(".project-card").forEach((card) => {
+          const p =
+            LINKS.projects[card.querySelector("h3").textContent.trim()] || {};
+          const [live, code] = card.querySelectorAll(".proj-links a");
+          set(live, p.live, "Demo coming soon");
+          set(code, p.code, "Code coming soon");
         });
+        set(document.querySelector(".proj-more a"), LINKS.github);
+        set(document.querySelector('[aria-label="GitHub"]'), LINKS.github);
+        set(document.querySelector('[aria-label="LinkedIn"]'), LINKS.linkedin);
+        set(document.querySelector('[aria-label="Twitter"]'), LINKS.twitter);
+        set(document.querySelector("a.ci-item[href='#']"), LINKS.website);
+      })();
 
-        let last = 0, acc = 0, nf = 0, warm = true;
-        function frame(now) {
-          requestAnimationFrame(frame);
-          if (document.hidden) return;
-          if (scrolling) { last = now; return; } /* freeze while scrolling = buttery scroll */
-          const dt = now - last;
-          if (dt < 26) return; /* ~30fps: smooth enough for a slow background, far lighter on the page */
-          last = now;
-          acc += Math.min(dt, 100);
-          if (++nf === 60) {
-            if (!warm && acc / nf > 48 && quality > 0.5) {
-              quality *= 0.75;
-              nodes.length = Math.max(20, Math.round(nodes.length * 0.75));
+      (function styles() {
+        const s = document.createElement("style");
+        s.textContent = `
+  .lg-trail{position:fixed;inset:0;pointer-events:none;z-index:100001}
+  .lg-tip{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:100002;opacity:0}
+  .lg-tip i{position:absolute;left:0;top:0;width:20px;height:26px;transform-origin:0 0;transform:rotate(-28deg);
+    clip-path:polygon(0 0,100% 72%,56% 70%,38% 100%);
+    background:linear-gradient(150deg,#fff 0%,rgba(245,230,200,.55) 35%,#d4af37 70%,#7a5a10 100%);
+    transition:width .3s,height .3s,border-radius .3s,transform .3s cubic-bezier(.2,1.6,.4,1)}
+  .lg-tip.hover i{width:42px;height:28px;clip-path:none;border-radius:60% 40% 55% 45%;transform:translate(-21px,-14px);
+    background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.8);
+    box-shadow:inset 3px 4px 7px rgba(255,255,255,.55),inset -4px -5px 9px rgba(212,175,55,.6),0 6px 16px rgba(0,0,0,.25);
+    animation:blob 1.6s ease-in-out infinite alternate}
+  .lg-tip.text i{width:4px;height:24px;clip-path:none;border-radius:4px;transform:translate(-2px,-12px)}
+  .lg-tip.down i{scale:.8}
+  @keyframes blob{to{border-radius:42% 58% 40% 60%}}
+  html.wiping, html.wiping *{transition:none!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  .service.rv{cursor:pointer;transition:opacity 1s,transform 1s,padding .7s cubic-bezier(.22,1,.36,1);
+    background:linear-gradient(90deg,var(--gold-soft),transparent) no-repeat left/0% 100%}
+  .service.rv.in{transition:opacity 1s,transform 1s,padding .7s cubic-bezier(.22,1,.36,1),background-size .8s cubic-bezier(.22,1,.36,1)}
+  .service:hover,.service.open{background-size:100% 100%!important}
+  .service-arrow,.service-title,.service-num{transition-duration:.7s!important}
+  .svc-more{grid-column:2;display:grid;grid-template-rows:0fr;opacity:0;margin-top:-2rem;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1),opacity .5s,margin .7s}
+  .svc-more>div{overflow:hidden;color:var(--text-2);font-size:.92rem;max-width:62ch}
+  .service.open .svc-more{grid-template-rows:1fr;opacity:1;margin-top:-.8rem}
+  .service.open .service-arrow{transform:rotate(90deg)}`;
+        document.head.appendChild(s);
+      })();
+
+      (function services() {
+        const text = [
+          "You get the whole product: planning the data, building the API, an admin panel and a responsive front end. We agree on the features first, then you see progress in small working steps.",
+          "Sign up, login, password reset and user roles, with input checks and rate limits. The API comes with clear notes so another developer can use it.",
+          "Chat, live notifications, online status and dashboards that update without a refresh. Useful when several people work on the same data.",
+          "Hosting, domain and automatic deployment setup, followed by speed work: smaller bundles, caching and faster database queries.",
+        ];
+        document.querySelectorAll(".service").forEach((el, i) => {
+          const more = document.createElement("div");
+          more.className = "svc-more";
+          more.innerHTML = "<div></div>";
+          more.firstChild.textContent = text[i] || "";
+          el.appendChild(more);
+          el.tabIndex = 0;
+          el.setAttribute("role", "button");
+          el.setAttribute("aria-expanded", "false");
+          const toggle = () =>
+            el.setAttribute("aria-expanded", el.classList.toggle("open"));
+          el.addEventListener("click", toggle);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggle();
             }
-            warm = false;
-            acc = 0;
-            nf = 0;
-          }
-          step(Math.min(dt, 60), now);
+          });
+        });
+      })();
+
+      (function cursor() {
+        return;
+        document
+          .querySelectorAll(".cur-dot,.cur-square")
+          .forEach((e) => e.remove());
+        if (
+          !matchMedia("(pointer: fine)").matches ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        const cv = document.createElement("canvas"),
+          tip = document.createElement("div");
+        cv.className = "lg-trail";
+        tip.className = "lg-tip";
+        tip.innerHTML = "<i></i>";
+        document.body.append(cv, tip);
+        const ctx = cv.getContext("2d");
+        const size = () => {
+          cv.width = innerWidth;
+          cv.height = innerHeight;
+        };
+        size();
+        addEventListener("resize", size);
+        let mx = 0,
+          my = 0,
+          raf = 0,
+          pts = null;
+
+        /* liquid gold ribbon: har point apne se aglay ke peeche behta hai */
+        function draw() {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          let px = mx,
+            py = my,
+            moving = 0;
+          pts.forEach((p) => {
+            p.x += (px - p.x) * 0.42;
+            p.y += (py - p.y) * 0.42;
+            moving += Math.abs(px - p.x) + Math.abs(py - p.y);
+            px = p.x;
+            py = p.y;
+          });
+          ctx.lineCap = "round";
+          let x = mx,
+            y = my;
+          pts.forEach((p, i) => {
+            const k = 1 - i / pts.length;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(p.x, p.y);
+            ctx.strokeStyle = `rgba(212,175,55,${k * 0.55})`;
+            ctx.lineWidth = 11 * k;
+            ctx.stroke();
+            ctx.strokeStyle = `rgba(255,248,225,${k * 0.8})`;
+            ctx.lineWidth = 2.5 * k;
+            ctx.stroke();
+            x = p.x;
+            y = p.y;
+          });
+          raf = moving > 1 ? requestAnimationFrame(draw) : 0;
+          if (!raf) ctx.clearRect(0, 0, cv.width, cv.height);
         }
-        if (reduce) step(0, 0);
-        else requestAnimationFrame(frame);
+
+        addEventListener(
+          "pointermove",
+          (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            if (!pts)
+              pts = Array.from({ length: 14 }, () => ({ x: mx, y: my }));
+            tip.style.opacity = "1";
+            tip.style.transform = `translate3d(${mx}px,${my}px,0)`;
+            if (!raf) raf = requestAnimationFrame(draw);
+          },
+          { passive: true },
+        );
+        addEventListener(
+          "pointerover",
+          (e) => {
+            const text = e.target.closest("input,textarea");
+            tip.classList.toggle("text", !!text);
+            tip.classList.toggle(
+              "hover",
+              !text &&
+                !!e.target.closest(
+                  "a[href],button,select,.stack-card,.service",
+                ),
+            );
+          },
+          { passive: true },
+        );
+        addEventListener("pointerdown", () => tip.classList.add("down"));
+        addEventListener("pointerup", () => tip.classList.remove("down"));
+        document.documentElement.addEventListener(
+          "mouseleave",
+          () => (tip.style.opacity = "0"),
+        );
+      })();
+
+      (function melt() {
+        const root = document.documentElement;
+        let busy = false;
+        /* naya theme upar se pighal kar behta hai */
+        function shape(t) {
+          const pts = ["0% 0%", "100% 0%"];
+          for (let i = 40; i >= 0; i--) {
+            const delay =
+              0.2 + 0.2 * Math.sin(i * 0.55) * Math.sin(i * 0.21 + 1);
+            const k = Math.min(1, Math.max(0, (t - delay) / (1 - 0.4)));
+            const y =
+              k * k * (3 - 2 * k) * 112 +
+              Math.sin(i * 1.1 + t * 9) * 3 * Math.sin(t * Math.PI) -
+              4 * (1 - t);
+            pts.push(`${i * 2.5}% ${y.toFixed(1)}%`);
+          }
+          return `polygon(${pts.join(",")})`;
+        }
+        document.addEventListener(
+          "click",
+          (e) => {
+            if (!e.target.closest(".theme-btn")) return;
+            e.stopPropagation();
+            if (busy) return;
+            const next =
+              root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            const apply = () => {
+              root.setAttribute("data-theme", next);
+              try {
+                localStorage.setItem("mhm-theme", next);
+              } catch (err) {}
+            };
+            if (
+              !document.startViewTransition ||
+              matchMedia("(prefers-reduced-motion: reduce)").matches
+            )
+              return apply();
+            busy = true;
+            root.classList.add("wiping");
+            const t = document.startViewTransition(apply);
+            t.ready
+              .then(() =>
+                root.animate(
+                  {
+                    clipPath: Array.from({ length: 31 }, (_, i) =>
+                      shape(i / 30),
+                    ),
+                  },
+                  {
+                    duration: 1300,
+                    easing: "linear",
+                    fill: "both",
+                    pseudoElement: "::view-transition-new(root)",
+                  },
+                ),
+              )
+              .catch(() => {});
+            t.finished.finally(() => {
+              busy = false;
+              root.classList.remove("wiping");
+            });
+          },
+          true,
+        );
+      })();
+
+      (function web() {
+        return;
+        const canvas = document.getElementById("gl");
+        const ctx = canvas && canvas.getContext("2d");
+        if (!ctx || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          return;
+        const REACH = 95,
+          LINK = 58;
+        let W,
+          H,
+          nodes,
+          raf = 0,
+          last = 0,
+          mx = 0,
+          my = 0,
+          heat = 0;
+
+        function init() {
+          W = canvas.width = innerWidth;
+          H = canvas.height = innerHeight;
+          const count = Math.min(650, Math.round((W * H) / 2200));
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3,
+            e: 0,
+          }));
+        }
+
+        function line(x1, y1, x2, y2, alpha) {
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+
+        function frame(now) {
+          const dt = Math.min(now - last, 50);
+          last = now;
+          heat = Math.max(0, heat - dt / 700);
+          ctx.clearRect(0, 0, W, H);
+          const color =
+            document.documentElement.getAttribute("data-theme") === "light"
+              ? "#9a7008"
+              : "#e5c158";
+          ctx.strokeStyle = ctx.fillStyle = color;
+          ctx.lineWidth = 1;
+          const lit = [];
+          for (const n of nodes) {
+            if (n.e <= 0) continue;
+            n.e -= dt / 1600; /* dots kitni dair rahein */
+            if (n.e <= 0) continue;
+            n.x += n.vx;
+            n.y += n.vy;
+            lit.push(n);
+          }
+          for (let i = 0; i < lit.length; i++) {
+            const a = lit[i];
+            for (let j = i + 1; j < lit.length; j++) {
+              const b = lit[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < LINK)
+                line(
+                  a.x,
+                  a.y,
+                  b.x,
+                  b.y,
+                  Math.min(a.e, b.e) * (1 - d / LINK) * 0.7,
+                );
+            }
+            const dm = Math.hypot(a.x - mx, a.y - my);
+            if (dm < REACH)
+              line(a.x, a.y, mx, my, heat * a.e * (1 - dm / REACH) * 0.7);
+            ctx.globalAlpha = a.e;
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, 2.1, 0, 6.283);
+            ctx.fill();
+          }
+          raf = lit.length
+            ? requestAnimationFrame(frame)
+            : 0; /* idle = zero load */
+        }
+
+        addEventListener(
+          "pointermove",
+          (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            heat = 1;
+            for (const n of nodes) {
+              const dx = n.x - mx,
+                dy = n.y - my;
+              if (dx * dx + dy * dy < REACH * REACH) n.e = 1;
+            }
+            if (!raf) {
+              last = performance.now();
+              raf = requestAnimationFrame(frame);
+            }
+          },
+          { passive: true },
+        );
+        addEventListener("resize", init, { passive: true });
+        init();
+      })();
+
+      (function contact() {
+        const TO = "hk6283860@gmail.com";
+        const f = document.getElementById("contactForm");
+        if (!f) return;
+        const email = f.querySelector('input[type="email"]');
+        if (email) {
+          const sel = document.createElement("select");
+          sel.required = true;
+          sel.name = "type";
+          [
+            "Project type",
+            "Full-stack web app",
+            "REST API / auth",
+            "Real-time feature",
+            "Deployment / speed",
+            "Something else",
+          ].forEach((t, i) => {
+            const o = new Option(t, i ? t : "");
+            o.style.cssText = "background:var(--bg);color:var(--text)";
+            sel.add(o);
+          });
+          sel.style.cssText =
+            "width:100%;height:100%;padding:1.05rem 1.2rem;border-radius:14px;border:1px solid var(--border);background:var(--bg-2);color:var(--text);font:inherit;font-size:.95rem";
+          email.replaceWith(sel);
+        }
+        const btn = f.querySelector("button[type=submit]");
+        btn.querySelector("span").textContent = "Continue to email";
+        const note = document.createElement("p");
+        note.style.cssText = "font-size:.8rem;color:var(--text-3)";
+        note.innerHTML =
+          'Your email opens with the message ready. Press Send there. Or write to <a style="color:var(--gold)" href="mailto:' +
+          TO +
+          '">' +
+          TO +
+          "</a>.";
+        f.appendChild(note);
+        document.addEventListener(
+          "submit",
+          (e) => {
+            if (e.target !== f) return;
+            e.preventDefault();
+            e.stopPropagation(); /* purana fake "Message sent" band */
+            const name = f.querySelector('input[type="text"]').value.trim();
+            const type = f.querySelector("select").value;
+            const subject = encodeURIComponent(type + " enquiry from " + name);
+            const body = encodeURIComponent(
+              f.querySelector("textarea").value.trim() + "\n\n" + name,
+            );
+            if (matchMedia("(pointer: coarse)").matches)
+              location.href = `mailto:${TO}?subject=${subject}&body=${body}`;
+            else
+              window.open(
+                `https://mail.google.com/mail/?view=cm&fs=1&to=${TO}&su=${subject}&body=${body}`,
+                "_blank",
+                "noopener",
+              );
+          },
+          true,
+        );
       })();
     </script>
 
@@ -3826,6 +4316,7 @@
 
       /* CURSOR */
       (function cursor() {
+        return;
         if (!matchMedia("(pointer: fine)").matches) return;
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -3961,22 +4452,48 @@
       /* SCROLL FX + timeline fill (optimized: reads first, writes after) */
       (function scrollFx() {
         const $ = (id) => document.getElementById(id);
-        const bar = $("scrollBar"), ring = $("ringFg"), stPct = $("stPct"), stBtn = $("scrollTop");
-        const viewing = $("lnViewing"), links = $("lnLinks"), fill = $("lnFill");
+        const bar = $("scrollBar"),
+          ring = $("ringFg"),
+          stPct = $("stPct"),
+          stBtn = $("scrollTop");
+        const viewing = $("lnViewing"),
+          links = $("lnLinks"),
+          fill = $("lnFill");
         const sideItems = document.querySelectorAll(".side-item");
         const navLinks = document.querySelectorAll("[data-nav]");
-        const ids = ["top", "about", "stack", "services", "projects", "toolkit", "contact"];
+        const ids = [
+          "top",
+          "about",
+          "stack",
+          "services",
+          "projects",
+          "toolkit",
+          "contact",
+        ];
         const sections = ids.map((id) => $(id)).filter(Boolean);
         const labelMap = {
-          top: "Home", about: "About", stack: "Stack", services: "Services",
-          projects: "Projects", toolkit: "Toolkit", contact: "Contact",
+          top: "Home",
+          about: "About",
+          stack: "Stack",
+          services: "Services",
+          projects: "Projects",
+          toolkit: "Toolkit",
+          contact: "Contact",
         };
         const CIRC = 131.95;
-        let tops = [], max = 1, lastActive = "", lastPct = -1, lastShow = null, ticking = false;
+        let tops = [],
+          max = 1,
+          lastActive = "",
+          lastPct = -1,
+          lastShow = null,
+          ticking = false;
 
         function measure() {
           tops = sections.map((s) => s.offsetTop);
-          max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          max = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight,
+          );
           lastActive = "";
         }
 
@@ -4011,8 +4528,18 @@
           }
           if (id !== lastActive) {
             lastActive = id;
-            sideItems.forEach((d) => d.classList.toggle("active", (d.getAttribute("href") || "") === "#" + id));
-            navLinks.forEach((a) => a.classList.toggle("active", (a.getAttribute("href") || "") === "#" + id));
+            sideItems.forEach((d) =>
+              d.classList.toggle(
+                "active",
+                (d.getAttribute("href") || "") === "#" + id,
+              ),
+            );
+            navLinks.forEach((a) =>
+              a.classList.toggle(
+                "active",
+                (a.getAttribute("href") || "") === "#" + id,
+              ),
+            );
             if (viewing) viewing.textContent = labelMap[id] || "Home";
             if (fillH !== null) fill.style.height = fillH + "px";
           }
@@ -4023,12 +4550,16 @@
           ticking = true;
           requestAnimationFrame(update);
         }
-        function remeasure() { measure(); onScroll(); }
+        function remeasure() {
+          measure();
+          onScroll();
+        }
 
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", remeasure, { passive: true });
         window.addEventListener("load", remeasure);
-        if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(document.body);
+        if ("ResizeObserver" in window)
+          new ResizeObserver(remeasure).observe(document.body);
         measure();
         update();
       })();
@@ -4253,6 +4784,464 @@
               f.reset();
             }, 1600);
           }, 900);
+        });
+      })();
+    </script>
+    <script id="hm-patch">
+      (function () {
+        var calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
+          fine = matchMedia("(pointer: fine)").matches;
+        var st = document.createElement("style");
+        st.textContent = `#gl,.lg-trail,.lg-tip,.cur-dot,.cur-square{display:none!important}
+#hm-bg{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hm-cur{position:fixed;left:0;top:0;z-index:100003;pointer-events:none;opacity:0}
+.hm-cur svg{width:38px;height:38px;max-width:none;overflow:visible;margin:-3px 0 0 -4px;transform-origin:4px 3px;transition:transform .15s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(212,175,55,.55))}
+.hm-cur polygon{stroke:#fff1bd;stroke-width:.6;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+.hm-cur.hover polygon{transform:var(--o)}
+.hm-cur .core{opacity:0;transform-origin:18px 18px;transition:opacity .2s,transform .4s}
+.hm-cur.hover .core{opacity:1;transform:rotate(90deg)}
+.hm-cur.down polygon{transform:none;filter:brightness(1.6)}
+.hm-cur.text svg{opacity:0}
+.hm-cur.text::after{content:"";position:absolute;left:-1px;top:-12px;width:3px;height:24px;border-radius:3px;background:linear-gradient(#fff6d2,#a67c1c)}
+.ambient i{animation:none!important}
+.hm-modal{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:16px}
+.hm-box{width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--bg-2);border:1px solid var(--border-hi);border-radius:20px;padding:1.5rem}
+.hm-box header{display:flex;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.hm-box button,.hm-box input,.hm-box select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border-hi);border-radius:10px;padding:.5rem .8rem}
+.hm-row{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.hm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-top:1rem}
+.hm-cols>div{border:1px solid var(--border);border-radius:12px;padding:.7rem;min-height:120px}
+.hm-cols button{display:block;width:100%;margin-top:.5rem;text-align:left}
+.hm-bar{height:12px;background:var(--gold);border-radius:6px}`;
+        document.head.appendChild(st);
+
+        /* crystal cursor: replaced by dev pointer with liquid glass tag */
+        (function () {
+          var fix = document.createElement("style");
+          fix.textContent =
+            '[data-theme="light"] .contact-card,[data-theme="light"] .contact-card:hover{box-shadow:inset 0 1px 0 #fff,0 18px 45px -30px rgba(120,95,30,.3)}' +
+            '[data-theme="light"] .contact-card:hover::before{opacity:.15}';
+          document.head.appendChild(fix);
+        })();
+
+        if (fine && !calm)
+          (function () {
+            var css = document.createElement("style");
+            css.textContent =
+              ".hm-mt{position:fixed;left:0;top:0;z-index:100003;pointer-events:none;visibility:hidden}" +
+              ".hm-mt svg{width:30px;height:34px;max-width:none;overflow:visible;margin:-2px 0 0 -3px;transform-origin:3px 2px;transition:transform .16s ease;" +
+              "filter:drop-shadow(2px 4px 3px rgba(0,0,0,.4));--a:#fff4c2;--b:#d4af37;--c:#9c761b;--d:#5c430a;--e:#fff8dc}" +
+              ':root[data-theme="light"] .hm-mt svg{--a:#5a5a63;--b:#232328;--c:#111114;--d:#000;--e:#d4af37}' +
+              ".hm-mt.hover svg{transform:rotate(-12deg) scale(1.18)}" +
+              ".hm-mt.down svg{transform:scale(.88)}" +
+              ".hm-mt.text{opacity:0}" +
+              "html body input,html body textarea{cursor:text!important}";
+            document.head.appendChild(css);
+
+            var stop = function (o, v) {
+              return (
+                '<stop offset="' + o + '" style="stop-color:var(--' + v + ')"/>'
+              );
+            };
+            var box = document.createElement("div");
+            box.className = "hm-mt";
+            box.innerHTML =
+              '<svg viewBox="0 0 30 34"><defs>' +
+              '<linearGradient id="hmL" x1="0" y1="0" x2="0" y2="1">' +
+              stop(0, "a") +
+              stop(1, "b") +
+              "</linearGradient>" +
+              '<linearGradient id="hmR" x1="0" y1="0" x2="1" y2="1">' +
+              stop(0, "b") +
+              stop(0.55, "c") +
+              stop(1, "d") +
+              "</linearGradient></defs>" +
+              '<path d="M3 2V27L9.500 21.500L14 31L19 28.800L14.600 19.600L23 19Z" fill="url(#hmR)"/>' +
+              '<path d="M3 2V27L9.500 21.500L11.500 18Z" fill="url(#hmL)"/>' +
+              '<path d="M3 2V27L9.500 21.500L14 31L19 28.800L14.600 19.600L23 19Z" fill="none" style="stroke:var(--e)" stroke-width="1.1" stroke-linejoin="round"/>' +
+              '<path d="M3.800 4L11.500 18L16.500 28" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".8"/></svg>';
+            document.body.appendChild(box);
+            addEventListener(
+              "pointermove",
+              function (e) {
+                box.style.visibility = "visible";
+                box.style.transform =
+                  "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+              },
+              { passive: true },
+            );
+            addEventListener("pointerover", function (e) {
+              var typing = !!e.target.closest("input,textarea");
+              box.classList.toggle("text", typing);
+              box.classList.toggle(
+                "hover",
+                !typing && !!e.target.closest("a[href],button,select,.service"),
+              );
+            });
+            addEventListener("pointerdown", function () {
+              box.classList.add("down");
+            });
+            addEventListener("pointerup", function () {
+              box.classList.remove("down");
+            });
+            document.documentElement.addEventListener(
+              "mouseleave",
+              function () {
+                box.style.visibility = "hidden";
+              },
+            );
+          })();
+
+        /* background: premium hex blocks; sirf hilne wale blocks draw hote hain */
+        (function () {
+          var base = document.createElement("canvas"),
+            cv = document.createElement("canvas");
+          base.id = cv.id = "hm-bg";
+          document.body.append(base, cv);
+          var bctx = base.getContext("2d"),
+            ctx = cv.getContext("2d");
+          if (!bctx || !ctx) return;
+          var S = 34,
+            w = S * Math.sqrt(3),
+            rows = [],
+            live = new Set(),
+            waves = [];
+          var mx = -999,
+            my = -999,
+            raf = 0,
+            last = 0,
+            box = null,
+            cos = [],
+            sin = [];
+          for (var a = 0; a < 6; a++) {
+            cos[a] = Math.cos(Math.PI / 6 + (a * Math.PI) / 3) * (S - 3);
+            sin[a] = Math.sin(Math.PI / 6 + (a * Math.PI) / 3) * (S - 3);
+          }
+          function color(alpha) {
+            var rgb =
+              document.documentElement.dataset.theme === "light"
+                ? "150,108,8"
+                : "229,193,88";
+            return "rgba(" + rgb + "," + alpha + ")";
+          }
+          function hex(c, x, y) {
+            c.moveTo(x + cos[0], y + sin[0]);
+            for (var i = 1; i < 6; i++) c.lineTo(x + cos[i], y + sin[i]);
+            c.closePath();
+          }
+          function grid() {
+            bctx.clearRect(0, 0, base.width, base.height);
+            bctx.beginPath();
+            rows.forEach(function (r) {
+              r.forEach(function (p) {
+                hex(bctx, p.x, p.y);
+              });
+            });
+            bctx.strokeStyle = color(0.07);
+            bctx.stroke();
+          }
+          function size() {
+            base.width = cv.width = innerWidth;
+            base.height = cv.height = innerHeight;
+            rows = [];
+            live.clear();
+            box = null;
+            for (var row = 0; row * S * 1.5 < innerHeight + S; row++) {
+              var r = [];
+              for (var col = 0; col * w < innerWidth + w; col++)
+                r.push({
+                  x: col * w + ((row % 2) * w) / 2,
+                  y: row * S * 1.5,
+                  h: 0,
+                  goal: 0,
+                });
+              rows.push(r);
+            }
+            grid();
+          }
+          function frame(now) {
+            var step = Math.min((now - last) / 16.7, 3);
+            last = now;
+            waves = waves.filter(function (v) {
+              return now - v.t < 1400;
+            });
+            var mid = Math.round(my / (S * 1.5));
+            for (var j = mid - 3; j <= mid + 3; j++)
+              (rows[j] || []).forEach(function (p) {
+                if (Math.abs(p.x - mx) < 170) live.add(p);
+              });
+            if (waves.length)
+              rows.forEach(function (r) {
+                r.forEach(function (p) {
+                  live.add(p);
+                });
+              });
+            if (box)
+              ctx.clearRect(box[0], box[1], box[2] - box[0], box[3] - box[1]);
+            box = null;
+            var moving = false,
+              show = [];
+            live.forEach(function (p) {
+              var dx = p.x - mx,
+                dy = p.y - my;
+              var goal = Math.exp(-(dx * dx + dy * dy) / 7000) * 16;
+              waves.forEach(function (v) {
+                var age = Math.max(0, now - v.t);
+                var gap = Math.hypot(p.x - v.x, p.y - v.y) - age * 0.45;
+                goal += Math.exp(-(gap * gap) / 1800) * 13 * (1 - age / 1400);
+              });
+              var rate = goal > p.h ? 0.2 : 0.07;
+              if (Math.abs(goal - p.h) > 0.15) moving = true;
+              p.h += (goal - p.h) * (1 - Math.pow(1 - rate, step));
+              if (p.h > 0.6) show.push(p);
+              else if (goal < 0.6) live.delete(p);
+            });
+            show.sort(function (p, q) {
+              return p.y - q.y;
+            });
+            show.forEach(function (p) {
+              var k = Math.min(1, p.h / 16),
+                top = p.y - p.h;
+              ctx.strokeStyle = color(0.07 + k * 0.4);
+              ctx.fillStyle = color(k * 0.08);
+              ctx.beginPath();
+              hex(ctx, p.x, top);
+              ctx.fill();
+              for (var i = 0; i < 4; i++) {
+                ctx.moveTo(p.x + cos[i], top + sin[i]);
+                ctx.lineTo(p.x + cos[i], p.y + sin[i]);
+                if (i < 3) ctx.lineTo(p.x + cos[i + 1], p.y + sin[i + 1]);
+              }
+              ctx.stroke();
+              var l = p.x - S,
+                t = top - S - 2,
+                r = p.x + S,
+                b = p.y + S + 2;
+              box = box
+                ? [
+                    Math.min(box[0], l),
+                    Math.min(box[1], t),
+                    Math.max(box[2], r),
+                    Math.max(box[3], b),
+                  ]
+                : [l, t, r, b];
+            });
+            raf = moving || waves.length ? requestAnimationFrame(frame) : 0;
+          }
+          function wake() {
+            if (!raf && !calm) {
+              last = performance.now();
+              raf = requestAnimationFrame(frame);
+            }
+          }
+          function leave() {
+            mx = my = -999;
+            wake();
+          }
+          addEventListener(
+            "pointermove",
+            function (e) {
+              mx = e.clientX;
+              my = e.clientY;
+              wake();
+            },
+            { passive: true },
+          );
+          addEventListener(
+            "pointerdown",
+            function (e) {
+              waves.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+              wake();
+            },
+            { passive: true },
+          );
+          addEventListener("pointerup", function (e) {
+            if (e.pointerType === "touch") leave();
+          });
+          document.documentElement.addEventListener("mouseleave", leave);
+          addEventListener("resize", function () {
+            size();
+            wake();
+          });
+          new MutationObserver(function () {
+            grid();
+            wake();
+          }).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["data-theme"],
+          });
+          size();
+        })();
+
+        /* ===== working project demos ===== */
+        var load = function (k, d) {
+          try {
+            return JSON.parse(localStorage.getItem(k)) || d;
+          } catch (e) {
+            return d;
+          }
+        };
+        var save = function (k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch (e) {}
+        };
+        var el = function (tag, text, parent) {
+          var n = document.createElement(tag);
+          if (text) n.textContent = text;
+          if (parent) parent.appendChild(n);
+          return n;
+        };
+        function shop(root) {
+          var items = [
+              ["Headphones", 4500],
+              ["Keyboard", 3200],
+              ["Mouse", 1500],
+            ],
+            cart = load("hm-cart", {});
+          (function paint() {
+            root.innerHTML = "";
+            var total = 0;
+            items.forEach(function (it) {
+              var q = cart[it[0]] || 0,
+                row = el("div", "", root);
+              row.className = "hm-row";
+              total += q * it[1];
+              el("span", it[0] + " · Rs " + it[1], row);
+              var c = el("span", "", row);
+              [
+                ["−", -1],
+                [q, 0],
+                ["+", 1],
+              ].forEach(function (b) {
+                var n = el(b[1] ? "button" : "span", " " + b[0] + " ", c);
+                if (b[1])
+                  n.onclick = function () {
+                    cart[it[0]] = Math.max(0, q + b[1]);
+                    save("hm-cart", cart);
+                    paint();
+                  };
+              });
+            });
+            el("h3", "Total: Rs " + total, root);
+          })();
+        }
+        function tasks(root) {
+          var list = load("hm-tasks", [
+              ["Design schema", 2],
+              ["Build API", 1],
+              ["Deploy app", 0],
+            ]),
+            names = ["To do", "Doing", "Done"];
+          (function paint() {
+            root.innerHTML = "";
+            var input = el("input", "", root);
+            input.placeholder = "New task, then press Enter";
+            input.onkeydown = function (e) {
+              if (e.key === "Enter" && input.value.trim()) {
+                list.push([input.value.trim(), 0]);
+                save("hm-tasks", list);
+                paint();
+              }
+            };
+            var cols = el("div", "", root);
+            cols.className = "hm-cols";
+            names.forEach(function (name, i) {
+              var col = el("div", "", cols);
+              el("b", name, col);
+              list.forEach(function (t) {
+                if (t[1] === i)
+                  el("button", t[0] + " →", col).onclick = function () {
+                    t[1] = (i + 1) % 3;
+                    save("hm-tasks", list);
+                    paint();
+                  };
+              });
+            });
+          })();
+        }
+        function pulse(root) {
+          var data = {
+            Lahore: [42, 55, 61, 78],
+            Karachi: [50, 47, 70, 83],
+            Peshawar: [28, 39, 45, 66],
+          };
+          var sel = el("select", "", root),
+            out = el("div", "", root),
+            btn = el("button", "Download CSV", root);
+          Object.keys(data).forEach(function (c) {
+            el("option", c, sel);
+          });
+          var paint = function () {
+            out.innerHTML = "";
+            data[sel.value].forEach(function (v, i) {
+              el(
+                "p",
+                "Quarter " + (i + 1) + ": " + v + " sales (sample data)",
+                out,
+              );
+              var b = el("div", "", out);
+              b.className = "hm-bar";
+              b.style.width = v + "%";
+            });
+          };
+          sel.onchange = paint;
+          paint();
+          btn.style.marginTop = "1rem";
+          btn.onclick = function () {
+            var a = el("a");
+            a.href =
+              "data:text/csv," +
+              encodeURIComponent(
+                "quarter,sales\n" +
+                  data[sel.value]
+                    .map(function (v, i) {
+                      return i + 1 + "," + v;
+                    })
+                    .join("\n"),
+              );
+            a.download = sel.value + ".csv";
+            a.click();
+          };
+        }
+        function open(title, run) {
+          var m = el("div", "", document.body),
+            box = el("div", "", m),
+            head = el("header", "", box);
+          m.className = "hm-modal";
+          box.className = "hm-box";
+          el("h3", title, head);
+          var x = el("button", "Close", head),
+            root = el("div", "", box);
+          var close = function () {
+            m.remove();
+            document.body.style.overflow = "";
+            removeEventListener("keydown", esc);
+          };
+          var esc = function (e) {
+            if (e.key === "Escape") close();
+          };
+          x.onclick = close;
+          addEventListener("keydown", esc);
+          document.body.style.overflow = "hidden";
+          run(root);
+          x.focus();
+        }
+
+        /* adds demos; no card or section is removed */
+        var map = { Shopsy: shop, TaskFlow: tasks, PulseBoard: pulse };
+        document.querySelectorAll(".project-card").forEach(function (card) {
+          var name = card.querySelector("h3").textContent.trim(),
+            a = card.querySelector(".proj-links a");
+          if (!map[name] || !a || a.getAttribute("href")) return;
+          a.textContent = "Try demo";
+          a.href = "#";
+          a.style.opacity = 1;
+          a.removeAttribute("title");
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            open(name + " (front-end demo)", map[name]);
+          });
         });
       })();
     </script>
