@@ -26,9 +26,9 @@
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
       rel="stylesheet"
     />
 
@@ -2649,10 +2649,12 @@
         filter: none;
         opacity: 0.8;
       }
+
       .ambient .orb-2 {
         filter: none;
         opacity: 0.75;
       }
+
       .ambient .beam {
         filter: none;
         -webkit-mask-image: linear-gradient(
@@ -2670,29 +2672,36 @@
           transparent
         );
       }
+
       .ambient::after {
         mix-blend-mode: normal;
         background-size: 200px 200px;
         opacity: 0.03;
       }
+
       .stack-card {
         will-change: transform, opacity;
       }
+
       .contact-card {
         will-change: transform;
       }
+
       .rv.in {
         will-change: auto;
       }
+
       .hero-title .line.in > span {
         filter: none;
       }
+
       .stack-card,
       .contact-card {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         background: color-mix(in srgb, var(--bg) 80%, var(--glass));
       }
+
       .stat,
       .side-nav,
       .scroll-top,
@@ -2705,26 +2714,32 @@
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
       }
+
       .side-nav {
         background: color-mix(in srgb, var(--bg) 90%, transparent);
       }
+
       .header,
       .scroll-top {
         background: color-mix(in srgb, var(--bg) 88%, transparent);
       }
+
       .stat,
       .ci-item {
         background: color-mix(in srgb, var(--bg) 70%, var(--glass));
       }
+
       .field input,
       .field textarea {
         background: color-mix(in srgb, var(--bg) 75%, var(--glass));
       }
+
       /* no permanent 3D layers: depth effect only while hovering a card */
       .stack-card > * {
         transform: none;
         transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
       }
+
       .stack-card.in:hover > * {
         transform: translateZ(30px);
       }
@@ -2735,14 +2750,17 @@
       .fullscreen-menu.open .menu-links a:nth-child(7) {
         transition-delay: 0.45s;
       }
+
       @media (max-height: 760px) {
         .ln-brand {
           padding-bottom: 1rem;
           margin-bottom: 1rem;
         }
+
         .ln-links a {
           padding: 0.55rem 0.9rem;
         }
+
         .ln-foot {
           gap: 0.6rem;
           padding-top: 1rem;
@@ -2759,15 +2777,18 @@
         gap: 1.5rem;
         perspective: 1200px;
       }
+
       .project-card {
         min-height: 0;
         padding: 1.4rem 1.4rem 1.8rem;
       }
+
       .project-card .stack-tag {
         background: color-mix(in srgb, var(--bg) 70%, transparent);
         top: 1.4rem;
         right: 1.4rem;
       }
+
       .proj-thumb {
         position: relative;
         height: 170px;
@@ -2785,6 +2806,7 @@
           ),
           linear-gradient(135deg, var(--surface-2), var(--surface));
       }
+
       .proj-thumb::before {
         content: "";
         position: absolute;
@@ -2794,6 +2816,7 @@
           linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
         background-size: 24px 24px;
       }
+
       .proj-thumb span {
         position: relative;
         font-family: "Instrument Serif", serif;
@@ -2803,12 +2826,15 @@
         color: var(--gold);
         transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
       }
+
       .proj-thumb span {
         opacity: 0;
       }
+
       .proj-thumb.noimg span {
         opacity: 1;
       }
+
       .proj-thumb img {
         position: absolute;
         inset: 0;
@@ -2818,12 +2844,15 @@
         transform: scale(1.02);
         transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
       }
+
       .project-card:hover .proj-thumb img {
         transform: scale(1.08);
       }
+
       .project-card:hover .proj-thumb::after {
         opacity: 0.55;
       }
+
       .proj-thumb::after {
         content: "";
         position: absolute;
@@ -2839,15 +2868,18 @@
           ),
           linear-gradient(135deg, var(--gold-soft), transparent 60%);
       }
+
       .project-card:hover .proj-thumb span {
         transform: scale(1.12) rotate(-4deg);
       }
+
       .proj-tech {
         display: flex;
         flex-wrap: wrap;
         gap: 0.4rem;
         margin: 1.1rem 0 1.3rem;
       }
+
       .proj-tech span {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.6rem;
@@ -2858,11 +2890,13 @@
         border-radius: 100px;
         background: var(--surface);
       }
+
       .proj-links {
         display: flex;
         gap: 0.6rem;
         flex-wrap: wrap;
       }
+
       .proj-links a {
         display: inline-flex;
         align-items: center;
@@ -2877,24 +2911,243 @@
           color 0.3s,
           border-color 0.3s;
       }
+
       .proj-links a:hover {
         background: var(--gold);
         color: var(--bg);
         border-color: var(--gold);
       }
+
       .proj-links a.primary {
         background: var(--gold);
         color: var(--bg);
         border-color: var(--gold);
       }
+
       .proj-links a.primary:hover {
         background: transparent;
         color: var(--gold);
       }
+
       .proj-more {
         display: flex;
         justify-content: center;
         margin-top: 3.5rem;
+      }
+    </style>
+    <meta
+      property="og:title"
+      content="Muhammad Haroon Mughal — MERN Developer"
+    />
+    <meta
+      property="og:description"
+      content="MERN Stack Developer crafting fast, secure full-stack web apps."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="hm-v3" content="1" />
+    <style>
+      :root[data-theme="dark"] {
+        --text-3: #8b887f;
+      }
+
+      :root[data-theme="light"] {
+        --text-3: #6b685f;
+      }
+
+      .marquee-inner {
+        gap: 0;
+      }
+
+      .marquee-inner span {
+        margin-right: 4rem;
+      }
+
+      .hero-title .line > span {
+        transition-duration: 1.8s, 1.5s;
+      }
+
+      .fullscreen-menu {
+        visibility: hidden;
+        transition:
+          opacity 0.5s,
+          visibility 0.5s;
+      }
+
+      .fullscreen-menu.open {
+        visibility: visible;
+      }
+
+      .hm-pv {
+        position: relative;
+        z-index: 1;
+        width: 80%;
+        display: grid;
+        gap: 7px;
+        font:
+          12px "JetBrains Mono",
+          monospace;
+        color: var(--text);
+      }
+
+      .hm-pv i {
+        font-style: normal;
+        padding: 6px 10px;
+        border: 1px solid var(--border-hi);
+        border-radius: 8px;
+        background: var(--bg);
+      }
+
+      .hm-skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.1rem 1.5rem;
+        margin-top: 2.5rem;
+      }
+
+      .hm-skills h3 {
+        grid-column: 1/-1;
+        font:
+          400 1.7rem "Instrument Serif",
+          serif;
+      }
+
+      .hm-skills div {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition:
+          opacity 0.6s var(--d),
+          transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) var(--d);
+      }
+
+      .hm-skills span {
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: color 0.3s;
+      }
+
+      .hm-skills div:hover span {
+        color: var(--gold);
+      }
+
+      .hm-skills i {
+        display: block;
+        position: relative;
+        height: 3px;
+        margin-top: 0.5rem;
+        border-radius: 3px;
+        background: var(--border);
+        overflow: visible;
+        clip-path: inset(-6px 0);
+      }
+
+      .hm-skills i::before,
+      .hm-skills i::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 3px;
+        transition:
+          transform 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) var(--d),
+          opacity 0.3s var(--d);
+      }
+
+      .hm-skills i::before {
+        background: linear-gradient(
+          90deg,
+          var(--gold),
+          var(--gold-3),
+          var(--gold)
+        );
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .hm-skills i::after {
+        top: -3px;
+        bottom: -3px;
+        background: radial-gradient(
+          circle 4px at calc(100% - 4px) 50%,
+          var(--gold-2) 95%,
+          transparent
+        );
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+
+      .hm-skills.in div {
+        opacity: 1;
+        transform: none;
+      }
+
+      .hm-skills.in i::before {
+        transform: scaleX(1);
+      }
+
+      .hm-skills.in i::after {
+        transform: none;
+        opacity: 1;
+      }
+
+      [data-theme="light"] .hm-skills i {
+        height: 4px;
+      }
+
+      [data-theme="light"] .hm-skills i::before {
+        background: linear-gradient(
+          90deg,
+          #000,
+          #2c2c33 35%,
+          #a9a9b6 50%,
+          #2c2c33 65%,
+          #000
+        );
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      }
+
+      [data-theme="light"] .hm-skills i::after {
+        background:
+          radial-gradient(
+            circle 1.3px at calc(100% - 5px) calc(50% - 1.5px),
+            #fff 90%,
+            transparent
+          ),
+          radial-gradient(
+            circle 4.5px at calc(100% - 4.5px) 50%,
+            #08080a 95%,
+            transparent
+          );
+      }
+
+      [data-theme="light"] .hm-skills div:hover span {
+        color: #000;
+      }
+
+      @media (min-width: 901px) and (max-width: 1879px) {
+        section,
+        section.hero,
+        footer {
+          padding-right: 6rem;
+        }
+
+        .side-nav {
+          right: 0.6rem;
+        }
+
+        .side-item .label {
+          max-width: 0;
+          overflow: hidden;
+          margin-right: -0.6rem;
+          transition:
+            max-width 0.35s,
+            opacity 0.35s,
+            margin 0.35s;
+        }
+
+        .side-nav:hover .label,
+        .side-nav:focus-within .label {
+          max-width: 9rem;
+          margin-right: 0;
+        }
       }
     </style>
   </head>
@@ -2903,9 +3156,9 @@
     <div id="preloader">
       <div class="pre-stage">
         <svg class="pre-svg" viewBox="0 0 260 260">
-          <circle class="ring-outer" cx="130" cy="130" r="118" />
-          <circle class="ring-inner" cx="130" cy="130" r="92" />
-          <circle class="ring-dot" cx="130" cy="12" r="3" />
+          <circle class="ring-outer" cx="130" cy="130" r="118"></circle>
+          <circle class="ring-inner" cx="130" cy="130" r="92"></circle>
+          <circle class="ring-dot" cx="130" cy="12" r="3"></circle>
         </svg>
         <div class="pre-mhm"><span>M</span><span>H</span><span>M</span></div>
       </div>
@@ -2924,11 +3177,7 @@
       <i class="beam"></i>
     </div>
 
-    <canvas id="gl"></canvas>
     <div class="grid-overlay"></div>
-
-    <div class="cur-dot"></div>
-    <div class="cur-square"></div>
 
     <div class="scroll-bar" id="scrollBar"></div>
 
@@ -2945,37 +3194,37 @@
         <span class="ln-track"></span>
         <span class="ln-track-fill" id="lnFill"></span>
 
-        <a href="#top" class="active" data-go data-nav data-label="Home">
+        <a href="#top" class="active" data-go="" data-nav="" data-label="Home">
           <span class="ln-dot"></span>
           <span class="n">01</span>
           <span class="lbl">Home</span>
         </a>
-        <a href="#about" data-go data-nav data-label="About">
+        <a href="#projects" data-go="" data-nav="" data-label="Projects">
           <span class="ln-dot"></span>
           <span class="n">02</span>
-          <span class="lbl">About</span>
-        </a>
-        <a href="#stack" data-go data-nav data-label="Stack">
+          <span class="lbl">Projects</span> </a
+        ><a href="#about" data-go="" data-nav="" data-label="About">
           <span class="ln-dot"></span>
           <span class="n">03</span>
-          <span class="lbl">Stack</span>
+          <span class="lbl">About</span>
         </a>
-        <a href="#services" data-go data-nav data-label="Services">
+        <a href="#stack" data-go="" data-nav="" data-label="Stack">
           <span class="ln-dot"></span>
           <span class="n">04</span>
-          <span class="lbl">Services</span>
+          <span class="lbl">Stack</span>
         </a>
-        <a href="#projects" data-go data-nav data-label="Projects">
+        <a href="#services" data-go="" data-nav="" data-label="Services">
           <span class="ln-dot"></span>
           <span class="n">05</span>
-          <span class="lbl">Projects</span>
+          <span class="lbl">Services</span>
         </a>
-        <a href="#toolkit" data-go data-nav data-label="Toolkit">
+
+        <a href="#toolkit" data-go="" data-nav="" data-label="Toolkit">
           <span class="ln-dot"></span>
           <span class="n">06</span>
           <span class="lbl">Toolkit</span>
         </a>
-        <a href="#contact" data-go data-nav data-label="Contact">
+        <a href="#contact" data-go="" data-nav="" data-label="Contact">
           <span class="ln-dot"></span>
           <span class="n">07</span>
           <span class="lbl">Contact</span>
@@ -3000,10 +3249,10 @@
               stroke-linejoin="round"
               style="width: 16px; height: 16px"
             >
-              <circle cx="12" cy="12" r="4" />
+              <circle cx="12" cy="12" r="4"></circle>
               <path
                 d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-              />
+              ></path>
             </svg>
             <svg
               class="moon"
@@ -3015,10 +3264,10 @@
               stroke-linejoin="round"
               style="width: 16px; height: 16px"
             >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
-          <a href="#contact" data-go class="btn btn-primary">
+          <a href="#contact" data-go="" class="btn btn-primary">
             <span>Let's talk</span>
           </a>
         </div>
@@ -3047,10 +3296,10 @@
               stroke-linejoin="round"
               style="width: 16px; height: 16px"
             >
-              <path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.400z" />
+              <path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.400z"></path>
               <path
                 d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.700-2.300-1-1 1c-1.200-.500-2-1.300-2.500-2.500l1-1-1-2.300z"
-              /></svg
+              ></path></svg
             ><span>WhatsApp</span></a
           ><a
             href="https://github.com/ItxMughal01"
@@ -3073,7 +3322,7 @@
             >
               <path
                 d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 2 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"
-              /></svg
+              ></path></svg
             ><span>GitHub</span></a
           >
         </div>
@@ -3081,31 +3330,31 @@
     </aside>
 
     <nav class="side-nav" id="sideNav" aria-label="Section navigation">
-      <a href="#top" class="side-item active" data-go>
+      <a href="#top" class="side-item active" data-go="">
         <span class="label">Home</span><span class="num">01</span
         ><span class="marker"></span>
       </a>
-      <a href="#about" class="side-item" data-go>
-        <span class="label">About</span><span class="num">02</span
+      <a href="#projects" class="side-item" data-go="">
+        <span class="label">Projects</span><span class="num">02</span
+        ><span class="marker"></span> </a
+      ><a href="#about" class="side-item" data-go="">
+        <span class="label">About</span><span class="num">03</span
         ><span class="marker"></span>
       </a>
-      <a href="#stack" class="side-item" data-go>
-        <span class="label">Stack</span><span class="num">03</span
+      <a href="#stack" class="side-item" data-go="">
+        <span class="label">Stack</span><span class="num">04</span
         ><span class="marker"></span>
       </a>
-      <a href="#services" class="side-item" data-go>
-        <span class="label">Services</span><span class="num">04</span
+      <a href="#services" class="side-item" data-go="">
+        <span class="label">Services</span><span class="num">05</span
         ><span class="marker"></span>
       </a>
-      <a href="#projects" class="side-item" data-go>
-        <span class="label">Projects</span><span class="num">05</span
-        ><span class="marker"></span>
-      </a>
-      <a href="#toolkit" class="side-item" data-go>
+
+      <a href="#toolkit" class="side-item" data-go="">
         <span class="label">Toolkit</span><span class="num">06</span
         ><span class="marker"></span>
       </a>
-      <a href="#contact" class="side-item" data-go>
+      <a href="#contact" class="side-item" data-go="">
         <span class="label">Contact</span><span class="num">07</span
         ><span class="marker"></span>
       </a>
@@ -3113,8 +3362,8 @@
 
     <button class="scroll-top" id="scrollTop" aria-label="Back to top">
       <svg class="progress-ring" viewBox="0 0 58 58">
-        <circle class="ring-bg" cx="29" cy="29" r="21" />
-        <circle class="ring-fg" id="ringFg" cx="29" cy="29" r="21" />
+        <circle class="ring-bg" cx="29" cy="29" r="21"></circle>
+        <circle class="ring-fg" id="ringFg" cx="29" cy="29" r="21"></circle>
       </svg>
       <span class="st-icon">
         <svg
@@ -3126,14 +3375,14 @@
           stroke-linejoin="round"
           style="width: 18px; height: 18px"
         >
-          <path d="M12 19V5M5 12l7-7 7 7" />
+          <path d="M12 19V5M5 12l7-7 7 7"></path>
         </svg>
       </span>
       <span class="st-pct" id="stPct">0%</span>
     </button>
 
     <header class="header">
-      <a href="#top" class="logo" data-go>
+      <a href="#top" class="logo" data-go="">
         <span class="mark-sm">HM</span>
         Haroon
       </a>
@@ -3149,10 +3398,10 @@
             stroke-linejoin="round"
             style="width: 16px; height: 16px"
           >
-            <circle cx="12" cy="12" r="4" />
+            <circle cx="12" cy="12" r="4"></circle>
             <path
               d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-            />
+            ></path>
           </svg>
           <svg
             class="moon"
@@ -3164,7 +3413,7 @@
             stroke-linejoin="round"
             style="width: 16px; height: 16px"
           >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
         <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
@@ -3177,24 +3426,30 @@
     <div class="fullscreen-menu" id="fsMenu">
       <div class="menu-visual">
         <img
-          src="https://images.unsplash.com/photo-1550439062-609e1531270e?w=1200&q=80&auto=format&fit=crop"
+          src="https://images.unsplash.com/photo-1550439062-609e1531270e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop"
           alt=""
         />
       </div>
       <nav class="menu-links">
-        <a href="#top" data-go data-num="01">Home</a>
-        <a href="#about" data-go data-num="02">About</a>
-        <a href="#stack" data-go data-num="03">Stack</a>
-        <a href="#services" data-go data-num="04">Services</a>
-        <a href="#projects" data-go data-num="05">Projects</a>
-        <a href="#toolkit" data-go data-num="06">Toolkit</a>
-        <a href="#contact" data-go data-num="07">Contact</a>
+        <a href="#top" data-go="" data-num="01">Home</a>
+        <a href="#projects" data-go="" data-num="02">Projects</a
+        ><a href="#about" data-go="" data-num="03">About</a>
+        <a href="#stack" data-go="" data-num="04">Stack</a>
+        <a href="#services" data-go="" data-num="05">Services</a>
+
+        <a href="#toolkit" data-go="" data-num="06">Toolkit</a>
+        <a href="#contact" data-go="" data-num="07">Contact</a>
+        <a href="https://wa.me/923705673268" target="_blank" rel="noopener"
+          >WhatsApp</a
+        >
       </nav>
     </div>
 
     <section class="hero" id="top">
       <div class="hero-inner">
-        <div class="hero-eyebrow">MERN Stack Developer · 2026</div>
+        <div class="hero-eyebrow">
+          MERN Stack Developer · <span class="hm-y">2026</span>
+        </div>
         <h1 class="hero-title" id="heroTitle">
           <span class="line"><span>Building the</span></span>
           <span class="line"
@@ -3208,8 +3463,8 @@
             From schema to pixel, everything ships with intent.
           </p>
           <div class="hero-cta" id="heroCta">
-            <a href="#stack" data-go class="btn btn-primary magnet">
-              <span>Explore my stack</span>
+            <a href="#projects" data-go="" class="btn btn-primary magnet">
+              <span>View my projects</span>
               <span class="arrow">
                 <svg
                   viewBox="0 0 24 24"
@@ -3220,11 +3475,11 @@
                   stroke-linejoin="round"
                   style="width: 16px; height: 16px"
                 >
-                  <path d="M7 17L17 7M17 7H8M17 7v9" />
+                  <path d="M7 17L17 7M17 7H8M17 7v9"></path>
                 </svg>
               </span>
             </a>
-            <a href="#contact" data-go class="btn magnet">
+            <a href="#contact" data-go="" class="btn magnet">
               <span>Get in touch</span>
               <span class="arrow">
                 <svg
@@ -3236,7 +3491,7 @@
                   stroke-linejoin="round"
                   style="width: 16px; height: 16px"
                 >
-                  <path d="M5 12h14M12 5l7 7-7 7" />
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
                 </svg>
               </span>
             </a>
@@ -3245,10 +3500,152 @@
       </div>
     </section>
 
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head rv">
+          <div class="sec-num">02 / Projects</div>
+          <h2 class="sec-title">Selected <em>work.</em></h2>
+        </div>
+        <div class="projects-grid">
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">E-commerce</span>
+            <div class="proj-thumb">
+              <div class="hm-pv">
+                <i>Headphones · Rs 4500</i><i>Keyboard · Rs 3200</i
+                ><i>Total · Rs 7700</i>
+              </div>
+            </div>
+            <h3>Shopsy</h3>
+            <p>A cart demo: change quantities and watch the total update.</p>
+            <div class="proj-tech">
+              <span>JavaScript</span><span>localStorage</span>
+            </div>
+            <div class="proj-links"><a class="primary">Try demo</a></div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">Real-time</span>
+            <div class="proj-thumb">
+              <div class="hm-pv">
+                <i>Is the build ready?</i><i>Yes, check it now ✓</i
+                ><i>typing…</i>
+              </div>
+            </div>
+            <h3>ChatWave</h3>
+            <p>
+              A chat demo: messages and typing status sync live between two
+              browser tabs.
+            </p>
+            <div class="proj-tech">
+              <span>JavaScript</span><span>BroadcastChannel</span>
+            </div>
+            <div class="proj-links"><a class="primary">Try demo</a></div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">SaaS</span>
+            <div class="proj-thumb">
+              <div class="hm-pv">
+                <i>To do: Deploy app</i><i>Doing: Build API</i
+                ><i>Done: Design schema</i>
+              </div>
+            </div>
+            <h3>TaskFlow</h3>
+            <p>
+              A task board demo: add tasks and move them from To do to Done.
+            </p>
+            <div class="proj-tech">
+              <span>JavaScript</span><span>localStorage</span>
+            </div>
+            <div class="proj-links"><a class="primary">Try demo</a></div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">CMS</span>
+            <div class="proj-thumb">
+              <div class="hm-pv">
+                <i># My first post</i><i>**Markdown** preview</i
+                ><i>Draft saved ✓</i>
+              </div>
+            </div>
+            <h3>DevBlog</h3>
+            <p>
+              A writing demo: type Markdown and see the formatted post
+              instantly.
+            </p>
+            <div class="proj-tech">
+              <span>JavaScript</span><span>Markdown</span>
+            </div>
+            <div class="proj-links"><a class="primary">Try demo</a></div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">Booking</span>
+            <div class="proj-thumb">
+              <div class="hm-pv">
+                <i>Dr. Ahmed (sample)</i><i>09:00 · 10:00 · 11:00</i
+                ><i>10:00 booked ✓</i>
+              </div>
+            </div>
+            <h3>MediBook</h3>
+            <p>
+              An appointment demo: pick a doctor, date and time. Saved in your
+              browser.
+            </p>
+            <div class="proj-tech">
+              <span>JavaScript</span><span>localStorage</span>
+            </div>
+            <div class="proj-links"><a class="primary">Try demo</a></div>
+          </article>
+          <article class="stack-card project-card">
+            <span class="glow"></span>
+            <span class="stack-tag">Dashboard</span>
+            <div class="proj-thumb">
+              <div class="hm-pv">
+                <i>Q2 ▇▇▇▇▇ 55</i><i>Q3 ▇▇▇▇▇▇ 61</i><i>Q4 ▇▇▇▇▇▇▇▇ 78</i>
+              </div>
+            </div>
+            <h3>PulseBoard</h3>
+            <p>
+              A sales dashboard demo with a city filter and CSV export (sample
+              data).
+            </p>
+            <div class="proj-tech">
+              <span>JavaScript</span><span>CSV export</span>
+            </div>
+            <div class="proj-links"><a class="primary">Try demo</a></div>
+          </article>
+        </div>
+        <div class="proj-more rv">
+          <a
+            href="https://github.com/ItxMughal01"
+            target="_blank"
+            rel="noopener"
+            class="btn magnet"
+          >
+            <span>See more on GitHub</span>
+            <span class="arrow">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style="width: 16px; height: 16px"
+              >
+                <path d="M7 17L17 7M17 7H8M17 7v9"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
     <section id="about">
       <div class="container">
         <div class="sec-head rv">
-          <div class="sec-num">01 / About</div>
+          <div class="sec-num">03 / About</div>
           <h2 class="sec-title">Code that <em>ships.</em></h2>
         </div>
         <div class="about-grid">
@@ -3271,23 +3668,23 @@
               experimenting with 3D on the web, or shipping side projects that
               scratch my own itch.
             </p>
-            <div class="stats">
-              <div class="stat">
-                <span class="n" data-count="30">0</span>
-                <span class="l">Projects</span>
-              </div>
-              <div class="stat">
-                <span class="n" data-count="20">0</span>
-                <span class="l">Clients</span>
-              </div>
-              <div class="stat">
-                <span class="n" data-count="4">0</span>
-                <span class="l">Years</span>
-              </div>
-              <div class="stat">
-                <span class="n" data-count="99">0</span>
-                <span class="l">Performance</span>
-              </div>
+            <div class="hm-skills rv">
+              <h3>Skills I work with</h3>
+              <div style="--d: 0ms"><span>HTML</span><i></i></div>
+              <div style="--d: 80ms"><span>CSS</span><i></i></div>
+              <div style="--d: 160ms"><span>JavaScript</span><i></i></div>
+              <div style="--d: 240ms"><span>TypeScript</span><i></i></div>
+              <div style="--d: 320ms"><span>React</span><i></i></div>
+              <div style="--d: 400ms"><span>Redux</span><i></i></div>
+              <div style="--d: 480ms"><span>Tailwind CSS</span><i></i></div>
+              <div style="--d: 560ms"><span>Bootstrap</span><i></i></div>
+              <div style="--d: 640ms"><span>Node.js</span><i></i></div>
+              <div style="--d: 720ms"><span>Express.js</span><i></i></div>
+              <div style="--d: 800ms"><span>MongoDB</span><i></i></div>
+              <div style="--d: 880ms"><span>REST APIs</span><i></i></div>
+              <div style="--d: 960ms"><span>JWT</span><i></i></div>
+              <div style="--d: 1040ms"><span>Git</span><i></i></div>
+              <div style="--d: 1120ms"><span>GitHub</span><i></i></div>
             </div>
           </div>
         </div>
@@ -3297,7 +3694,7 @@
     <section id="stack">
       <div class="container">
         <div class="sec-head rv">
-          <div class="sec-num">02 / Stack</div>
+          <div class="sec-num">04 / Stack</div>
           <h2 class="sec-title">End to <em>end.</em></h2>
         </div>
         <div class="stack-grid">
@@ -3352,7 +3749,7 @@
     <section id="services">
       <div class="container">
         <div class="sec-head rv">
-          <div class="sec-num">03 / Services</div>
+          <div class="sec-num">05 / Services</div>
           <h2 class="sec-title">How I can <em>help.</em></h2>
         </div>
         <div class="services">
@@ -3369,7 +3766,7 @@
                 stroke-linejoin="round"
                 style="width: 18px; height: 18px"
               >
-                <path d="M5 12h14M12 5l7 7-7 7" />
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
               </svg>
             </div>
             <div class="service-desc">
@@ -3379,7 +3776,7 @@
           </div>
           <div class="service rv">
             <div class="service-num">02</div>
-            <div class="service-title">REST APIs & auth</div>
+            <div class="service-title">REST APIs &amp; auth</div>
             <div class="service-arrow">
               <svg
                 viewBox="0 0 24 24"
@@ -3390,7 +3787,7 @@
                 stroke-linejoin="round"
                 style="width: 18px; height: 18px"
               >
-                <path d="M5 12h14M12 5l7 7-7 7" />
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
               </svg>
             </div>
             <div class="service-desc">
@@ -3411,7 +3808,7 @@
                 stroke-linejoin="round"
                 style="width: 18px; height: 18px"
               >
-                <path d="M5 12h14M12 5l7 7-7 7" />
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
               </svg>
             </div>
             <div class="service-desc">
@@ -3421,7 +3818,7 @@
           </div>
           <div class="service rv">
             <div class="service-num">04</div>
-            <div class="service-title">Deployment & performance</div>
+            <div class="service-title">Deployment &amp; performance</div>
             <div class="service-arrow">
               <svg
                 viewBox="0 0 24 24"
@@ -3432,7 +3829,7 @@
                 stroke-linejoin="round"
                 style="width: 18px; height: 18px"
               >
-                <path d="M5 12h14M12 5l7 7-7 7" />
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
               </svg>
             </div>
             <div class="service-desc">
@@ -3444,278 +3841,10 @@
       </div>
     </section>
 
-    <section id="projects">
-      <div class="container">
-        <div class="sec-head rv">
-          <div class="sec-num">04 / Projects</div>
-          <h2 class="sec-title">Selected <em>work.</em></h2>
-        </div>
-        <div class="projects-grid">
-          <article class="stack-card project-card">
-            <span class="glow"></span>
-            <span class="stack-tag">E-commerce</span>
-            <div class="proj-thumb">
-              <img
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=70&auto=format&fit=crop"
-                alt="Shopsy preview"
-                loading="lazy"
-                decoding="async"
-                onerror="
-                  this.parentNode.classList.add('noimg');
-                  this.remove();
-                "
-              /><span>S</span>
-            </div>
-            <h3>Shopsy</h3>
-            <p>
-              Online store with cart, Stripe checkout, order tracking and an
-              admin panel for inventory.
-            </p>
-            <div class="proj-tech">
-              <span>React</span><span>Redux</span><span>Node.js</span
-              ><span>MongoDB</span><span>Stripe</span>
-            </div>
-            <div class="proj-links">
-              <a
-                class="primary"
-                href="https://your-live-link.com"
-                target="_blank"
-                rel="noopener"
-                >Live demo ↗</a
-              ><a
-                href="https://github.com/your-username/shopsy"
-                target="_blank"
-                rel="noopener"
-                >Source code</a
-              >
-            </div>
-          </article>
-          <article class="stack-card project-card">
-            <span class="glow"></span>
-            <span class="stack-tag">Real-time</span>
-            <div class="proj-thumb">
-              <img
-                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=70&auto=format&fit=crop"
-                alt="ChatWave preview"
-                loading="lazy"
-                decoding="async"
-                onerror="
-                  this.parentNode.classList.add('noimg');
-                  this.remove();
-                "
-              /><span>C</span>
-            </div>
-            <h3>ChatWave</h3>
-            <p>
-              Live messaging with private rooms, typing indicators and online
-              presence.
-            </p>
-            <div class="proj-tech">
-              <span>React</span><span>Socket.io</span><span>Express</span
-              ><span>MongoDB</span>
-            </div>
-            <div class="proj-links">
-              <a
-                class="primary"
-                href="https://your-live-link.com"
-                target="_blank"
-                rel="noopener"
-                >Live demo ↗</a
-              ><a
-                href="https://github.com/your-username/chatwave"
-                target="_blank"
-                rel="noopener"
-                >Source code</a
-              >
-            </div>
-          </article>
-          <article class="stack-card project-card">
-            <span class="glow"></span>
-            <span class="stack-tag">SaaS</span>
-            <div class="proj-thumb">
-              <img
-                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=70&auto=format&fit=crop"
-                alt="TaskFlow preview"
-                loading="lazy"
-                decoding="async"
-                onerror="
-                  this.parentNode.classList.add('noimg');
-                  this.remove();
-                "
-              /><span>T</span>
-            </div>
-            <h3>TaskFlow</h3>
-            <p>
-              Kanban project manager with drag and drop boards, teams and
-              role-based access.
-            </p>
-            <div class="proj-tech">
-              <span>React</span><span>JWT</span><span>MongoDB</span
-              ><span>Tailwind</span>
-            </div>
-            <div class="proj-links">
-              <a
-                class="primary"
-                href="https://your-live-link.com"
-                target="_blank"
-                rel="noopener"
-                >Live demo ↗</a
-              ><a
-                href="https://github.com/your-username/taskflow"
-                target="_blank"
-                rel="noopener"
-                >Source code</a
-              >
-            </div>
-          </article>
-          <article class="stack-card project-card">
-            <span class="glow"></span>
-            <span class="stack-tag">CMS</span>
-            <div class="proj-thumb">
-              <img
-                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=70&auto=format&fit=crop"
-                alt="DevBlog preview"
-                loading="lazy"
-                decoding="async"
-                onerror="
-                  this.parentNode.classList.add('noimg');
-                  this.remove();
-                "
-              /><span>D</span>
-            </div>
-            <h3>DevBlog</h3>
-            <p>
-              Markdown blogging platform with an admin dashboard, image uploads
-              and SEO-ready pages.
-            </p>
-            <div class="proj-tech">
-              <span>Node.js</span><span>Express</span><span>MongoDB</span
-              ><span>Cloudinary</span>
-            </div>
-            <div class="proj-links">
-              <a
-                class="primary"
-                href="https://your-live-link.com"
-                target="_blank"
-                rel="noopener"
-                >Live demo ↗</a
-              ><a
-                href="https://github.com/your-username/devblog"
-                target="_blank"
-                rel="noopener"
-                >Source code</a
-              >
-            </div>
-          </article>
-          <article class="stack-card project-card">
-            <span class="glow"></span>
-            <span class="stack-tag">Booking</span>
-            <div class="proj-thumb">
-              <img
-                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=70&auto=format&fit=crop"
-                alt="MediBook preview"
-                loading="lazy"
-                decoding="async"
-                onerror="
-                  this.parentNode.classList.add('noimg');
-                  this.remove();
-                "
-              /><span>M</span>
-            </div>
-            <h3>MediBook</h3>
-            <p>
-              Clinic appointment booking with doctor schedules, email reminders
-              and patient history.
-            </p>
-            <div class="proj-tech">
-              <span>React</span><span>Node.js</span><span>MongoDB</span
-              ><span>Nodemailer</span>
-            </div>
-            <div class="proj-links">
-              <a
-                class="primary"
-                href="https://your-live-link.com"
-                target="_blank"
-                rel="noopener"
-                >Live demo ↗</a
-              ><a
-                href="https://github.com/your-username/medibook"
-                target="_blank"
-                rel="noopener"
-                >Source code</a
-              >
-            </div>
-          </article>
-          <article class="stack-card project-card">
-            <span class="glow"></span>
-            <span class="stack-tag">Dashboard</span>
-            <div class="proj-thumb">
-              <img
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=70&auto=format&fit=crop"
-                alt="PulseBoard preview"
-                loading="lazy"
-                decoding="async"
-                onerror="
-                  this.parentNode.classList.add('noimg');
-                  this.remove();
-                "
-              /><span>P</span>
-            </div>
-            <h3>PulseBoard</h3>
-            <p>
-              Live analytics dashboard with charts, filters and CSV export for
-              sales data.
-            </p>
-            <div class="proj-tech">
-              <span>React</span><span>Express</span><span>MongoDB</span
-              ><span>Chart.js</span>
-            </div>
-            <div class="proj-links">
-              <a
-                class="primary"
-                href="https://your-live-link.com"
-                target="_blank"
-                rel="noopener"
-                >Live demo ↗</a
-              ><a
-                href="https://github.com/your-username/pulseboard"
-                target="_blank"
-                rel="noopener"
-                >Source code</a
-              >
-            </div>
-          </article>
-        </div>
-        <div class="proj-more rv">
-          <a
-            href="https://github.com/your-username"
-            target="_blank"
-            rel="noopener"
-            class="btn magnet"
-          >
-            <span>See more on GitHub</span>
-            <span class="arrow">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                style="width: 16px; height: 16px"
-              >
-                <path d="M7 17L17 7M17 7H8M17 7v9" />
-              </svg>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section id="toolkit">
       <div class="container">
         <div class="sec-head rv">
-          <div class="sec-num">05 / Toolkit</div>
+          <div class="sec-num">06 / Toolkit</div>
           <h2 class="sec-title">Daily <em>drivers.</em></h2>
         </div>
       </div>
@@ -3727,7 +3856,7 @@
     <section id="contact">
       <div class="container">
         <div class="sec-head rv">
-          <div class="sec-num">06 / Contact</div>
+          <div class="sec-num">07 / Contact</div>
           <h2 class="sec-title">Let's <em>talk.</em></h2>
         </div>
 
@@ -3760,8 +3889,8 @@
                   >
                     <path
                       d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                    />
-                    <polyline points="22,6 12,13 2,6" />
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
                   </svg>
                 </span>
                 <span class="ci-text">
@@ -3770,7 +3899,12 @@
                 </span>
               </a>
 
-              <a href="#" class="ci-item">
+              <a
+                href="https://wa.me/923705673268"
+                class="ci-item"
+                target="_blank"
+                rel="noopener"
+              >
                 <span class="ci-icon">
                   <svg
                     viewBox="0 0 24 24"
@@ -3781,15 +3915,15 @@
                     stroke-linejoin="round"
                     style="width: 16px; height: 16px"
                   >
-                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="12" r="10"></circle>
                     <path
                       d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                    />
+                    ></path>
                   </svg>
                 </span>
                 <span class="ci-text">
-                  <span class="ci-label">Website</span>
-                  <span class="ci-value">itx-mughal-portfolio.vercel.app</span>
+                  <span class="ci-label">WhatsApp</span>
+                  <span class="ci-value">+92 370 5673268</span>
                 </span>
               </a>
 
@@ -3804,8 +3938,10 @@
                     stroke-linejoin="round"
                     style="width: 16px; height: 16px"
                   >
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                    ></path>
+                    <circle cx="12" cy="10" r="3"></circle>
                   </svg>
                 </span>
                 <span class="ci-text">
@@ -3818,17 +3954,17 @@
             <form class="contact-form" id="contactForm">
               <div class="field-row">
                 <div class="field">
-                  <input type="text" placeholder="Your name" required />
+                  <input type="text" placeholder="Your name" required="" />
                 </div>
                 <div class="field">
-                  <input type="email" placeholder="Your email" required />
+                  <input type="email" placeholder="Your email" required="" />
                 </div>
               </div>
               <div class="field">
                 <textarea
                   rows="4"
                   placeholder="Tell me about your idea"
-                  required
+                  required=""
                 ></textarea>
               </div>
               <button type="submit" class="btn btn-primary magnet">
@@ -3843,7 +3979,7 @@
                     stroke-linejoin="round"
                     style="width: 16px; height: 16px"
                   >
-                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
                   </svg>
                 </span>
               </button>
@@ -3856,58 +3992,20 @@
     <footer>
       <div class="footer-inner">
         <div class="footer-brand">Haroon Mughal</div>
-        <div class="footer-copy">© 2026 · Built with intent</div>
+        <div class="footer-copy">
+          © <span class="hm-y">2026</span> · Built with intent
+        </div>
+        <a
+          class="footer-copy"
+          href="https://wa.me/923705673268"
+          target="_blank"
+          rel="noopener"
+          >WhatsApp</a
+        >
       </div>
     </footer>
 
     <script>
-      /* UPGRADE: hover web + theme wipe + liquid glass cursor + safe links */
-
-      /* ===== APNE ASLI LINKS YAHAN DAALO (khali = "coming soon") ===== */
-      const LINKS = {
-        github: "https://github.com/ItxMughal01",
-        linkedin: "",
-        twitter: "",
-        website: "https://itx-mughal-portfolio.vercel.app/",
-        projects: {
-          Shopsy: { live: "", code: "" },
-          ChatWave: { live: "", code: "" },
-          TaskFlow: { live: "", code: "" },
-          DevBlog: { live: "", code: "" },
-          MediBook: { live: "", code: "" },
-          PulseBoard: { live: "", code: "" },
-        },
-      };
-
-      (function links() {
-        function set(a, url, emptyText) {
-          if (!a) return;
-          if (url) {
-            a.href = url;
-            a.target = "_blank";
-            a.rel = "noopener";
-            return;
-          }
-          a.removeAttribute("href");
-          a.removeAttribute("target");
-          a.style.opacity = "0.5";
-          a.title = "Link coming soon";
-          if (emptyText) a.textContent = emptyText;
-        }
-        document.querySelectorAll(".project-card").forEach((card) => {
-          const p =
-            LINKS.projects[card.querySelector("h3").textContent.trim()] || {};
-          const [live, code] = card.querySelectorAll(".proj-links a");
-          set(live, p.live, "Demo coming soon");
-          set(code, p.code, "Code coming soon");
-        });
-        set(document.querySelector(".proj-more a"), LINKS.github);
-        set(document.querySelector('[aria-label="GitHub"]'), LINKS.github);
-        set(document.querySelector('[aria-label="LinkedIn"]'), LINKS.linkedin);
-        set(document.querySelector('[aria-label="Twitter"]'), LINKS.twitter);
-        set(document.querySelector("a.ci-item[href='#']"), LINKS.website);
-      })();
-
       (function styles() {
         const s = document.createElement("style");
         s.textContent = `
@@ -3964,104 +4062,6 @@
             }
           });
         });
-      })();
-
-      (function cursor() {
-        return;
-        document
-          .querySelectorAll(".cur-dot,.cur-square")
-          .forEach((e) => e.remove());
-        if (
-          !matchMedia("(pointer: fine)").matches ||
-          matchMedia("(prefers-reduced-motion: reduce)").matches
-        )
-          return;
-        const cv = document.createElement("canvas"),
-          tip = document.createElement("div");
-        cv.className = "lg-trail";
-        tip.className = "lg-tip";
-        tip.innerHTML = "<i></i>";
-        document.body.append(cv, tip);
-        const ctx = cv.getContext("2d");
-        const size = () => {
-          cv.width = innerWidth;
-          cv.height = innerHeight;
-        };
-        size();
-        addEventListener("resize", size);
-        let mx = 0,
-          my = 0,
-          raf = 0,
-          pts = null;
-
-        /* liquid gold ribbon: har point apne se aglay ke peeche behta hai */
-        function draw() {
-          ctx.clearRect(0, 0, cv.width, cv.height);
-          let px = mx,
-            py = my,
-            moving = 0;
-          pts.forEach((p) => {
-            p.x += (px - p.x) * 0.42;
-            p.y += (py - p.y) * 0.42;
-            moving += Math.abs(px - p.x) + Math.abs(py - p.y);
-            px = p.x;
-            py = p.y;
-          });
-          ctx.lineCap = "round";
-          let x = mx,
-            y = my;
-          pts.forEach((p, i) => {
-            const k = 1 - i / pts.length;
-            ctx.beginPath();
-            ctx.moveTo(x, y);
-            ctx.lineTo(p.x, p.y);
-            ctx.strokeStyle = `rgba(212,175,55,${k * 0.55})`;
-            ctx.lineWidth = 11 * k;
-            ctx.stroke();
-            ctx.strokeStyle = `rgba(255,248,225,${k * 0.8})`;
-            ctx.lineWidth = 2.5 * k;
-            ctx.stroke();
-            x = p.x;
-            y = p.y;
-          });
-          raf = moving > 1 ? requestAnimationFrame(draw) : 0;
-          if (!raf) ctx.clearRect(0, 0, cv.width, cv.height);
-        }
-
-        addEventListener(
-          "pointermove",
-          (e) => {
-            mx = e.clientX;
-            my = e.clientY;
-            if (!pts)
-              pts = Array.from({ length: 14 }, () => ({ x: mx, y: my }));
-            tip.style.opacity = "1";
-            tip.style.transform = `translate3d(${mx}px,${my}px,0)`;
-            if (!raf) raf = requestAnimationFrame(draw);
-          },
-          { passive: true },
-        );
-        addEventListener(
-          "pointerover",
-          (e) => {
-            const text = e.target.closest("input,textarea");
-            tip.classList.toggle("text", !!text);
-            tip.classList.toggle(
-              "hover",
-              !text &&
-                !!e.target.closest(
-                  "a[href],button,select,.stack-card,.service",
-                ),
-            );
-          },
-          { passive: true },
-        );
-        addEventListener("pointerdown", () => tip.classList.add("down"));
-        addEventListener("pointerup", () => tip.classList.remove("down"));
-        document.documentElement.addEventListener(
-          "mouseleave",
-          () => (tip.style.opacity = "0"),
-        );
       })();
 
       (function melt() {
@@ -4130,113 +4130,6 @@
         );
       })();
 
-      (function web() {
-        return;
-        const canvas = document.getElementById("gl");
-        const ctx = canvas && canvas.getContext("2d");
-        if (!ctx || matchMedia("(prefers-reduced-motion: reduce)").matches)
-          return;
-        const REACH = 95,
-          LINK = 58;
-        let W,
-          H,
-          nodes,
-          raf = 0,
-          last = 0,
-          mx = 0,
-          my = 0,
-          heat = 0;
-
-        function init() {
-          W = canvas.width = innerWidth;
-          H = canvas.height = innerHeight;
-          const count = Math.min(650, Math.round((W * H) / 2200));
-          nodes = Array.from({ length: count }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            vx: (Math.random() - 0.5) * 0.3,
-            vy: (Math.random() - 0.5) * 0.3,
-            e: 0,
-          }));
-        }
-
-        function line(x1, y1, x2, y2, alpha) {
-          ctx.globalAlpha = alpha;
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-        }
-
-        function frame(now) {
-          const dt = Math.min(now - last, 50);
-          last = now;
-          heat = Math.max(0, heat - dt / 700);
-          ctx.clearRect(0, 0, W, H);
-          const color =
-            document.documentElement.getAttribute("data-theme") === "light"
-              ? "#9a7008"
-              : "#e5c158";
-          ctx.strokeStyle = ctx.fillStyle = color;
-          ctx.lineWidth = 1;
-          const lit = [];
-          for (const n of nodes) {
-            if (n.e <= 0) continue;
-            n.e -= dt / 1600; /* dots kitni dair rahein */
-            if (n.e <= 0) continue;
-            n.x += n.vx;
-            n.y += n.vy;
-            lit.push(n);
-          }
-          for (let i = 0; i < lit.length; i++) {
-            const a = lit[i];
-            for (let j = i + 1; j < lit.length; j++) {
-              const b = lit[j];
-              const d = Math.hypot(a.x - b.x, a.y - b.y);
-              if (d < LINK)
-                line(
-                  a.x,
-                  a.y,
-                  b.x,
-                  b.y,
-                  Math.min(a.e, b.e) * (1 - d / LINK) * 0.7,
-                );
-            }
-            const dm = Math.hypot(a.x - mx, a.y - my);
-            if (dm < REACH)
-              line(a.x, a.y, mx, my, heat * a.e * (1 - dm / REACH) * 0.7);
-            ctx.globalAlpha = a.e;
-            ctx.beginPath();
-            ctx.arc(a.x, a.y, 2.1, 0, 6.283);
-            ctx.fill();
-          }
-          raf = lit.length
-            ? requestAnimationFrame(frame)
-            : 0; /* idle = zero load */
-        }
-
-        addEventListener(
-          "pointermove",
-          (e) => {
-            mx = e.clientX;
-            my = e.clientY;
-            heat = 1;
-            for (const n of nodes) {
-              const dx = n.x - mx,
-                dy = n.y - my;
-              if (dx * dx + dy * dy < REACH * REACH) n.e = 1;
-            }
-            if (!raf) {
-              last = performance.now();
-              raf = requestAnimationFrame(frame);
-            }
-          },
-          { passive: true },
-        );
-        addEventListener("resize", init, { passive: true });
-        init();
-      })();
-
       (function contact() {
         const TO = "hk6283860@gmail.com";
         const f = document.getElementById("contactForm");
@@ -4300,123 +4193,32 @@
     </script>
 
     <script>
-      /* PRELOADER */
-      (function preloader() {
-        const pre = document.getElementById("preloader");
-        const countEl = document.getElementById("preCount");
-        const barEl = document.getElementById("preBar");
-        if (!pre || !countEl) return;
-
-        if (barEl) {
-          const inner = document.createElement("div");
-          inner.style.cssText =
-            "position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.15s linear;";
-          barEl.appendChild(inner);
-          barEl._inner = inner;
-        }
-
-        let count = 0;
-        function step() {
-          count += 1 + Math.floor(Math.random() * 3);
-          if (count >= 100) count = 100;
-          countEl.textContent = count;
-          if (barEl && barEl._inner)
-            barEl._inner.style.transform = "scaleX(" + count / 100 + ")";
-          if (count < 100) setTimeout(step, 20 + Math.random() * 40);
-          else {
-            setTimeout(() => {
-              pre.classList.add("done");
-              setTimeout(() => pre.remove(), 1200);
-            }, 400);
+      (function () {
+        var p = document.getElementById("preloader");
+        if (!p) return;
+        var c = document.getElementById("preCount"),
+          b = document.getElementById("preBar"),
+          f = document.createElement("div"),
+          n = 0;
+        f.style.cssText =
+          "position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left";
+        if (b) b.appendChild(f);
+        var t = setInterval(function () {
+          n += 2;
+          c.textContent = n;
+          f.style.transform = "scaleX(" + n / 100 + ")";
+          if (n >= 100) {
+            clearInterval(t);
+            setTimeout(function () {
+              p.classList.add("done");
+              document.dispatchEvent(new Event("hm-ready"));
+              setTimeout(function () {
+                p.remove();
+              }, 1100);
+            }, 80);
           }
-        }
-        setTimeout(step, 400);
+        }, 40);
       })();
-
-      /* CURSOR */
-      (function cursor() {
-        return;
-        if (!matchMedia("(pointer: fine)").matches) return;
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        const dot = document.querySelector(".cur-dot");
-        const sq = document.querySelector(".cur-square");
-        if (!dot || !sq) return;
-
-        let mx = window.innerWidth / 2,
-          my = window.innerHeight / 2;
-        let sx = mx,
-          sy = my;
-
-        window.addEventListener(
-          "pointermove",
-          (e) => {
-            mx = e.clientX;
-            my = e.clientY;
-            dot.style.transform = "translate3d(" + mx + "px, " + my + "px, 0)";
-          },
-          { passive: true },
-        );
-
-        function loop() {
-          sx += (mx - sx) * 0.18;
-          sy += (my - sy) * 0.18;
-          const t = performance.now() * 0.0002;
-          sq.style.transform =
-            "translate3d(" +
-            sx +
-            "px, " +
-            sy +
-            "px, 0) rotate(" +
-            Math.sin(t) * 15 +
-            "deg)";
-          requestAnimationFrame(loop);
-        }
-        loop();
-
-        const hoverSel =
-          "a, button, input, textarea, .stack-card, .service, .ci-item";
-        document.addEventListener(
-          "pointerover",
-          (e) => {
-            if (e.target.closest && e.target.closest(hoverSel))
-              sq.classList.add("hover");
-          },
-          { passive: true },
-        );
-        document.addEventListener(
-          "pointerout",
-          (e) => {
-            const t = e.target.closest && e.target.closest(hoverSel);
-            if (!t) return;
-            const rel = e.relatedTarget;
-            if (!rel || !rel.closest || !rel.closest(hoverSel))
-              sq.classList.remove("hover");
-          },
-          { passive: true },
-        );
-
-        window.addEventListener(
-          "pointerdown",
-          () => sq.classList.add("click"),
-          { passive: true },
-        );
-        window.addEventListener(
-          "pointerup",
-          () => sq.classList.remove("click"),
-          { passive: true },
-        );
-
-        document.addEventListener("mouseleave", () => {
-          dot.style.opacity = "0";
-          sq.style.opacity = "0";
-        });
-        document.addEventListener("mouseenter", () => {
-          dot.style.opacity = "1";
-          sq.style.opacity = "0.9";
-        });
-      })();
-
       /* THEME */
       (function theme() {
         const btns = document.querySelectorAll(".theme-btn");
@@ -4482,10 +4284,10 @@
         const navLinks = document.querySelectorAll("[data-nav]");
         const ids = [
           "top",
+          "projects",
           "about",
           "stack",
           "services",
-          "projects",
           "toolkit",
           "contact",
         ];
@@ -4678,35 +4480,30 @@
           .join("");
       })();
 
-      /* HERO INTRO */
-      (function heroIntro() {
-        const lines = document.querySelectorAll("#heroTitle .line");
-        const sub = document.getElementById("heroSub");
-        const cta = document.getElementById("heroCta");
-
-        if (lines.length) {
-          setTimeout(() => {
-            lines.forEach((line, i) => {
-              setTimeout(() => line.classList.add("in"), i * 120);
-            });
-          }, 1500);
+      document.addEventListener("hm-ready", function () {
+        function show(id) {
+          var e = document.getElementById(id);
+          if (e) {
+            e.style.transition = "opacity .9s,transform .9s";
+            e.style.opacity = 1;
+            e.style.transform = "none";
+          }
         }
-        if (sub) {
-          setTimeout(() => {
-            sub.style.transition = "opacity 1s ease, transform 1s ease";
-            sub.style.opacity = "1";
-            sub.style.transform = "translateY(0)";
-          }, 1900);
-        }
-        if (cta) {
-          setTimeout(() => {
-            cta.style.transition = "opacity 1s ease, transform 1s ease";
-            cta.style.opacity = "1";
-            cta.style.transform = "translateY(0)";
-          }, 2050);
-        }
-      })();
-
+        document.querySelectorAll("#heroTitle .line").forEach(function (l, i) {
+          setTimeout(
+            function () {
+              l.classList.add("in");
+            },
+            550 + i * 150,
+          );
+        });
+        setTimeout(function () {
+          show("heroSub");
+        }, 850);
+        setTimeout(function () {
+          show("heroCta");
+        }, 1000);
+      });
       /* MAGNETIC */
       (function magnetic() {
         if (!matchMedia("(pointer: fine)").matches) return;
@@ -4781,29 +4578,6 @@
           { threshold: 0.4 },
         );
         stats.forEach((s) => io.observe(s));
-      })();
-
-      /* FORM */
-      (function form() {
-        const f = document.getElementById("contactForm");
-        if (!f) return;
-        f.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const btn = f.querySelector("button[type=submit]");
-          const span = btn.querySelector("span");
-          if (!span) return;
-          const original = span.textContent;
-          span.textContent = "Sending...";
-          btn.disabled = true;
-          setTimeout(() => {
-            span.textContent = "✓ Message sent";
-            setTimeout(() => {
-              span.textContent = original;
-              btn.disabled = false;
-              f.reset();
-            }, 1600);
-          }, 900);
-        });
       })();
     </script>
     <script id="hm-patch">
@@ -5082,9 +4856,13 @@
           ["pointercancel", "touchend", "touchcancel"].forEach(function (type) {
             addEventListener(type, leave, { passive: true });
           });
+          var hmT;
           addEventListener("resize", function () {
-            size();
-            wake();
+            clearTimeout(hmT);
+            hmT = setTimeout(function () {
+              size();
+              wake();
+            }, 200);
           });
           new MutationObserver(function () {
             grid();
@@ -5268,5 +5046,265 @@
         });
       })();
     </script>
+
+    <script>
+      document.querySelectorAll(".hm-y").forEach(function (e) {
+        e.textContent = new Date().getFullYear();
+      });
+    </script>
+    <script>
+      (function demos() {
+        const el = (p, t, x, c) => {
+          const e = document.createElement(t);
+          if (x) e.textContent = x;
+          if (c) e.className = c;
+          p.appendChild(e);
+          return e;
+        };
+        const get = (k) => {
+            try {
+              return localStorage.getItem(k);
+            } catch (e) {
+              return null;
+            }
+          },
+          set = (k, v) => {
+            try {
+              localStorage.setItem(k, v);
+            } catch (e) {}
+          };
+        const RUN = {
+          ChatWave(r) {
+            el(
+              r,
+              "p",
+              "Open this page in a second tab to chat with yourself live.",
+            );
+            const log = el(r, "div"),
+              ty = el(r, "small"),
+              i = el(r, "input"),
+              ch = window.BroadcastChannel
+                ? new BroadcastChannel("hm-chat")
+                : null;
+            let t;
+            i.placeholder = "Message, then Enter";
+            const line = (who, m) => el(log, "p", who + ": " + m);
+            if (ch)
+              ch.onmessage = (e) => {
+                if (e.data.m) {
+                  line("Other tab", e.data.m);
+                  ty.textContent = "";
+                } else {
+                  ty.textContent = "typing…";
+                  clearTimeout(t);
+                  t = setTimeout(() => (ty.textContent = ""), 1200);
+                }
+              };
+            i.oninput = () => ch && ch.postMessage({});
+            i.onkeydown = (e) => {
+              const m = i.value.trim();
+              if (e.key === "Enter" && m) {
+                line("You", m);
+                ch && ch.postMessage({ m });
+                i.value = "";
+              }
+            };
+            return () => ch && ch.close();
+          },
+          DevBlog(r) {
+            const a = el(r, "textarea"),
+              out = el(r, "div");
+            a.rows = 6;
+            a.style.cssText =
+              "width:100%;font:inherit;padding:.6rem;border-radius:10px;background:var(--bg);color:var(--text);border:1px solid var(--border-hi)";
+            a.value =
+              get("hm-blog") ||
+              "# My first post\nWrite **Markdown** here.\n- It updates live";
+            const draw = () => {
+              out.textContent = "";
+              a.value.split("\n").forEach((l) => {
+                const m = l.match(/^(#{1,2} |- )?(.*)$/),
+                  k = m[1] || "",
+                  n = el(
+                    out,
+                    k === "# " ? "h2" : k === "## " ? "h3" : "p",
+                    k === "- " ? "• " : "",
+                  );
+                m[2].split("**").forEach((x, j) =>
+                  n.append(
+                    j % 2
+                      ? Object.assign(document.createElement("b"), {
+                          textContent: x,
+                        })
+                      : x,
+                  ),
+                );
+              });
+              set("hm-blog", a.value);
+            };
+            a.oninput = draw;
+            draw();
+          },
+          MediBook(r) {
+            const s = el(r, "select");
+            ["Dr. Ahmed (sample)", "Dr. Sara (sample)"].forEach((n) =>
+              el(s, "option", n),
+            );
+            const d = el(r, "input");
+            d.type = "date";
+            d.value = new Date().toLocaleDateString("en-CA");
+            const g = el(r, "div", "", "hm-cols");
+            let b;
+            try {
+              b = JSON.parse(get("hm-book")) || {};
+            } catch (e) {
+              b = {};
+            }
+            const draw = () => {
+              g.textContent = "";
+              ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"].forEach(
+                (h) => {
+                  const k = s.value + d.value + h,
+                    x = el(
+                      g,
+                      "button",
+                      h + (b[k] ? " · booked ✓ (cancel)" : " · book"),
+                    );
+                  x.onclick = () => {
+                    b[k] = !b[k];
+                    set("hm-book", JSON.stringify(b));
+                    draw();
+                  };
+                },
+              );
+            };
+            s.onchange = d.onchange = draw;
+            draw();
+          },
+        };
+        document.querySelectorAll(".project-card").forEach((card) => {
+          const name = card.querySelector("h3").textContent.trim(),
+            a = card.querySelector(".proj-links a");
+          if (!RUN[name] || !a || a.getAttribute("href")) return;
+          a.href = "#";
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            const m = el(document.body, "div", "", "hm-modal"),
+              box = el(m, "div", "", "hm-box"),
+              h = el(box, "header");
+            el(h, "h3", name + " (front-end demo)");
+            const x = el(h, "button", "Close"),
+              done = RUN[name](el(box, "div"));
+            const close = () => {
+                done && done();
+                m.remove();
+                document.body.style.overflow = "";
+                removeEventListener("keydown", esc);
+              },
+              esc = (e) => e.key === "Escape" && close();
+            x.onclick = close;
+            addEventListener("keydown", esc);
+            document.body.style.overflow = "hidden";
+          });
+        });
+      })();
+    </script>
+    <style id="hm-fix4">
+      .fullscreen-menu.open .menu-links a:nth-child(8) {
+        transition-delay: 0.5s;
+      }
+      #preloader {
+        transition-duration: 0.7s;
+      }
+      .hero-title .line > span {
+        filter: none;
+        transition-duration: 0.8s;
+      }
+      @media (max-width: 900px) {
+        .fullscreen-menu {
+          grid-template-rows: 100%;
+        }
+        .fullscreen-menu .menu-links {
+          min-height: 0;
+          overflow-y: auto;
+          justify-content: safe center;
+          gap: 0;
+          padding: 80px 2rem 24px 4.2rem;
+        }
+        .fullscreen-menu .menu-links a {
+          flex-shrink: 0;
+          font-size: clamp(1.5rem, 5.2vh, 2.2rem);
+          padding: 0.45rem 0;
+        }
+      }
+    </style>
+    <script id="hm-fix4-theme">
+      (function () {
+        var root = document.documentElement,
+          busy = false;
+        addEventListener(
+          "click",
+          function (e) {
+            var btn = e.target.closest && e.target.closest(".theme-btn");
+            if (
+              !btn ||
+              !matchMedia("(max-width:900px),(pointer:coarse)").matches
+            )
+              return;
+            e.stopPropagation();
+            if (busy) return;
+            var next =
+              root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            var apply = function () {
+              root.setAttribute("data-theme", next);
+              try {
+                localStorage.setItem("mhm-theme", next);
+              } catch (x) {}
+            };
+            if (
+              !document.startViewTransition ||
+              matchMedia("(prefers-reduced-motion:reduce)").matches
+            )
+              return apply();
+            busy = true;
+            root.classList.add("wiping");
+            var b = btn.getBoundingClientRect(),
+              x = b.left + b.width / 2,
+              y = b.top + b.height / 2;
+            var r =
+              Math.hypot(
+                Math.max(x, innerWidth - x),
+                Math.max(y, innerHeight - y),
+              ) + 120;
+            var at = " at " + x + "px " + y + "px)";
+            var t = document.startViewTransition(apply);
+            t.ready
+              .then(function () {
+                root.animate(
+                  { clipPath: ["circle(0px" + at, "circle(" + r + "px" + at] },
+                  {
+                    duration: 650,
+                    easing: "cubic-bezier(.4,0,.2,1)",
+                    fill: "both",
+                    pseudoElement: "::view-transition-new(root)",
+                  },
+                );
+              })
+              .catch(function () {});
+            var end = function () {
+              busy = false;
+              root.classList.remove("wiping");
+            };
+            t.finished.then(end, end);
+          },
+          true,
+        );
+      })();
+    </script>
+    <style id="hm-fix5">
+      .hero-title .line > span {
+        transition-duration: 1s;
+      }
+    </style>
   </body>
 </html>
