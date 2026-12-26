@@ -3023,40 +3023,59 @@
           </a>
         </div>
 
-        <div class="ln-socials">
-          <a href="#" aria-label="GitHub">
-            <svg
+        <div class="ln-socials" style="gap: 0.6rem">
+          <a
+            href="https://wa.me/923705673268"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.45rem;
+              height: 40px;
+              font-size: 0.75rem;
+              font-weight: 600;
+            "
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="width: 16px; height: 16px"
+            >
+              <path d="M3 21l1.7-4.9A8.5 8.5 0 1 1 8 19.400z" />
+              <path
+                d="M9 8.500c0 3.500 3 6.500 6.500 6.500l1-1.700-2.300-1-1 1c-1.200-.500-2-1.300-2.500-2.500l1-1-1-2.300z"
+              /></svg
+            ><span>WhatsApp</span></a
+          ><a
+            href="https://github.com/ItxMughal01"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.45rem;
+              height: 40px;
+              font-size: 0.75rem;
+              font-weight: 600;
+            "
+            ><svg
               viewBox="0 0 24 24"
               fill="currentColor"
               style="width: 14px; height: 14px"
             >
               <path
                 d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 2 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"
-              />
-            </svg>
-          </a>
-          <a href="#" aria-label="LinkedIn">
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              style="width: 14px; height: 14px"
-            >
-              <path
-                d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"
-              />
-            </svg>
-          </a>
-          <a href="#" aria-label="Twitter">
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              style="width: 14px; height: 14px"
-            >
-              <path
-                d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.46L9.06 13 .34 1.15H7.94l5.24 6.93zM17.6 20.66h2.04L6.49 3.24H4.3z"
-              />
-            </svg>
-          </a>
+              /></svg
+            ><span>GitHub</span></a
+          >
         </div>
       </div>
     </aside>
@@ -3770,7 +3789,7 @@
                 </span>
                 <span class="ci-text">
                   <span class="ci-label">Website</span>
-                  <span class="ci-value">haroon.dev</span>
+                  <span class="ci-value">itx-mughal-portfolio.vercel.app</span>
                 </span>
               </a>
 
@@ -3846,10 +3865,10 @@
 
       /* ===== APNE ASLI LINKS YAHAN DAALO (khali = "coming soon") ===== */
       const LINKS = {
-        github: "",
+        github: "https://github.com/ItxMughal01",
         linkedin: "",
         twitter: "",
-        website: "",
+        website: "https://itx-mughal-portfolio.vercel.app/",
         projects: {
           Shopsy: { live: "", code: "" },
           ChatWave: { live: "", code: "" },
@@ -5059,6 +5078,10 @@
             if (e.pointerType === "touch") leave();
           });
           document.documentElement.addEventListener("mouseleave", leave);
+          /* phone: scroll shuru ho ya ungli uthe to blocks wapas baith jayein */
+          ["pointercancel", "touchend", "touchcancel"].forEach(function (type) {
+            addEventListener(type, leave, { passive: true });
+          });
           addEventListener("resize", function () {
             size();
             wake();
